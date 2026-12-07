@@ -164,6 +164,7 @@ dialog::backdrop{background:rgba(20,10,8,.55)}
 <script>
 {
 const DATA=/*__DATA__*/null;
+const ASSETS=/*__ASSETS__*/null; // optional: Pfad → Asset-URL (nur in der veröffentlichten Fassung)
 const KAT_TXT={L:'Sachanalyse, Inhaltsübersicht, Reihenplanung, Methoden, Tafelbilder und Deutungsansätze – nur für die Lehrkraft.',K:'Ein Arbeitsblatt pro Leseabschnitt, chronologisch durch die drei Teile des Romans.',F:'Charakterisierungen, Vergleiche, Figurenkonstellation.',T:'Leitmotive, Symbole und Themenfelder mit Gegenwartsbezug.',S:'Gattung, Erzähltechnik, Intertextualität, Entstehung, Film und Englischunterricht.',M:'Handlungs- und produktionsorientierte Formate mit Bewertungsrastern.',P:'Lesequizze, Klassenarbeit, Oberstufenklausuren und mündliche Prüfung mit Erwartungshorizont.'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const strip=h=>h.replace(/<[^>]+>/g,' ');
@@ -227,14 +228,16 @@ document.addEventListener('click',async e=>{
   const op=e.target.closest('[data-open]'); if(op){openSheet(op.dataset.open);return}
   const sg=e.target.closest('#seg button'); if(sg){view=sg.dataset.v;paint();return}
   const a=e.target.closest('a[data-dl]');
+  if(a&&!inWrap&&ASSETS&&ASSETS[a.getAttribute('href')])a.setAttribute('href',ASSETS[a.getAttribute('href')]);
   if(a&&inWrap){
     e.preventDefault();
     const ns=await dlP;
-    const name=decodeURIComponent(a.getAttribute('href').split('/').pop());
+    const rel=a.getAttribute('href');
+    const name=decodeURIComponent(rel.split('/').pop());
     if(!ns){toast('Downloads sind in dieser Ansicht nicht verfügbar. Die Dateien liegen im Ordner „word“ bzw. „pdf“.');return}
     try{
       toast('Datei wird vorbereitet …');
-      const r=await fetch(a.getAttribute('href')); if(!r.ok)throw new Error('http');
+      const r=await fetch((ASSETS&&ASSETS[rel])||rel); if(!r.ok)throw new Error('http');
       const blob=await r.blob();
       await ns.save({filename:name,data:blob});
       toast('Gespeichert: '+name);

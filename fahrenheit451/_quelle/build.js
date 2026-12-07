@@ -480,7 +480,7 @@ async function main() {
 
   const tpl = fs.readFileSync(path.join(__dirname, 'vorlage.html'), 'utf8');
   const data = JSON.stringify({ kat: KAT.map(k => ({ key: k.key, name: k.name })), items }).replace(/</g, '\\u003c');
-  fs.writeFileSync(path.join(ROOT, 'index.html'), tpl.replace('/*__DATA__*/null', data));
+  fs.writeFileSync(path.join(ROOT, 'index.html'), tpl.replace('/*__DATA__*/null', () => data).replace('/*__ASSETS__*/null', 'null'));
   console.log('index.html geschrieben.');
 }
 
