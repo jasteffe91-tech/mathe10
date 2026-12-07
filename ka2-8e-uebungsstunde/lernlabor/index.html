@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<meta name="robots" content="noindex">
+<meta name="description" content="Lernlabor zur 2. Klassenarbeit Terme und Gleichungen, Mathematik E-Kurs 8: Flächenterme, Gleichungen mit Produkten, Formeln, Sachaufgaben, Muster und Begründen.">
+<meta name="theme-color" content="#1B4D3E">
+<title>Lernlabor Projekt Schulgarten · Mathe 8 E · KA 2</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B1%3C/text%3E%3C/svg%3E">
+<style>
+/* Lernlabor „Projekt Schulgarten“ – Mathe 8 E, Vorbereitung KA 2 (Terme und Gleichungen)
+   Gebaut 07.12.2026. Eine Datei, keine externen Quellen, keine Datenübertragung.
+   Stand wird nur im Browser gespeichert (Schlüssel mathe8e-schulgarten-ka2-v1). */
+:root{
+  --dunkel:#1B4D3E; --haupt:#2F7A5A; --hell:#F3F6F4; --text:#1f2a27; --grau:#5b6864; --linie:#d5ddd9; --weiss:#fff;
+  --s1:#2E7D32; --s2:#C98A0B; --s3:#C8462E; --s0:#3559A8;
+  --ok:#1b7a3a; --ok-hg:#e6f5ea; --nein:#b42318; --nein-hg:#fdecea; --halb:#9a6a00; --halb-hg:#fff6dc;
+  --merk-hg:#FFF6D5; --merk-rand:#D9A520; --info-hg:#e9f1fb; --info-rand:#3559A8;
+  --x:#C62828; --k:#1565C0;
+  --r:14px; --schatten:0 1px 2px rgba(20,40,30,.06),0 4px 18px rgba(20,40,30,.07);
+}
+*{box-sizing:border-box}
+html{font-size:17px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--hell);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.5}
+h1,h2,h3{line-height:1.2;margin:.2em 0 .4em}
+p{margin:.35em 0 .7em}
+button,input{font:inherit}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px;border-radius:6px}
+.versteckt{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+
+/* ---------- Kopf ---------- */
+header.kopf{background:linear-gradient(180deg,#d9efff 0%,#eef8ff 55%,#cfe9c9 56%,#b8dcb1 100%);border-bottom:1px solid var(--linie)}
+header.kopf .wrap{display:flex;gap:18px;align-items:center;padding-top:22px;padding-bottom:10px}
+.kopftext{flex:1 1 55%;min-width:0}
+.kicker{font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--dunkel);margin:0}
+header h1{font-size:clamp(1.7rem,4.4vw,2.6rem);color:var(--dunkel);margin:.15em 0 .2em}
+header .unter{font-size:1.02rem;color:#24413a;margin:0 0 .6em}
+.kopfbild{flex:1 1 45%;min-width:0}
+.kopfbild svg{width:100%;height:auto;display:block}
+@media (max-width:700px){.kopfbild{display:none}}
+
+/* ---------- Karten ---------- */
+.karte{background:var(--weiss);border:1px solid var(--linie);border-radius:var(--r);box-shadow:var(--schatten);padding:16px 18px;margin:16px 0}
+.box{border-radius:10px;padding:10px 14px;margin:10px 0;border-left:5px solid}
+.box > :first-child{margin-top:0}.box > :last-child{margin-bottom:0}
+.merk{background:var(--merk-hg);border-color:var(--merk-rand)}
+.info{background:var(--info-hg);border-color:var(--info-rand)}
+.box-titel{display:block;font-weight:800;font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;margin-bottom:.25rem;color:#6b4e00}
+.info .box-titel{color:var(--info-rand)}
+.klein{font-size:.88rem;color:var(--grau)}
+.regeln{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0 0}
+.regeln div{background:var(--hell);border-radius:10px;padding:10px 12px;font-size:.93rem}
+.regeln div > b:first-child{display:block;margin-bottom:2px}
+
+/* ---------- Routenkarte ---------- */
+.karte-titel{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.gesamt{font-weight:700;color:var(--dunkel)}
+.balken{height:10px;background:#e4ebe7;border-radius:6px;overflow:hidden;margin:6px 0 12px}
+.balken > div{height:100%;width:0;background:linear-gradient(90deg,#2E7D32,#7cb342);transition:width .4s}
+.kacheln{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:10px}
+.kachel{display:block;text-decoration:none;color:inherit;border:1px solid var(--linie);border-top:5px solid var(--s1);border-radius:12px;padding:9px 11px;background:#fff;min-height:44px}
+.kachel:hover{background:#fafcfb}
+.kachel .z1{display:flex;justify-content:space-between;gap:6px;font-weight:700}
+.kachel .z2{font-size:.82rem;color:var(--grau)}
+.kachel.empf{box-shadow:0 0 0 3px #f59e0b inset}
+.kachel .fertig{color:var(--ok)}
+.route{margin-top:12px;padding:10px 12px;border-radius:10px;background:#fff8e6;border:1px dashed #d9a520;display:none}
+.route.auf{display:block}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;background:#fff;border:1px solid #d9a520;margin:3px 4px 3px 0;text-decoration:none;color:var(--text);font-weight:600;font-size:.92rem}
+
+/* ---------- Stationen ---------- */
+section.st{background:#fff;border:1px solid var(--linie);border-left:7px solid var(--s1);border-radius:var(--r);box-shadow:var(--schatten);padding:16px 18px 14px;margin:22px 0;scroll-margin-top:12px}
+section.st > h2{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:1.35rem;margin-bottom:.1em}
+section.st > h2 .ok{font-size:.95rem;color:var(--ok);font-weight:700;white-space:nowrap}
+.marken{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 8px}
+.marke{font-size:.74rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:var(--hell);color:var(--dunkel)}
+.marke.stern{background:#fff3d6;color:#7a5200}
+.story{font-style:italic;color:#34433f}
+.it{border-top:1px dashed var(--linie);padding:11px 0 9px}
+.it .q{font-weight:600;margin-bottom:6px}
+.it .q .nr{display:inline-block;min-width:1.9em;color:var(--grau);font-weight:700}
+.zeile{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.zeile input{flex:0 1 230px;min-width:120px;padding:9px 11px;border:2px solid #b9c6c0;border-radius:10px;background:#fff;min-height:44px}
+.zeile input.lang{flex:1 1 300px}
+.zeile input.richtig{border-color:var(--ok);background:var(--ok-hg)}
+.zeile input.falsch{border-color:var(--nein);background:var(--nein-hg)}
+.zeile input.halb{border-color:var(--halb);background:var(--halb-hg)}
+.knopf{appearance:none;border:2px solid var(--haupt);background:#fff;color:var(--dunkel);font-weight:700;border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
+.knopf:hover{background:#eef6f1}
+.knopf.voll{background:var(--haupt);color:#fff}
+.knopf.klein{min-height:36px;padding:4px 10px;font-size:.88rem}
+.rm{margin-top:6px;font-size:.95rem}
+.rm:empty{display:none}
+.rm.gut{color:var(--ok)}.rm.schlecht{color:var(--nein)}.rm.mittel{color:var(--halb)}
+.weg{display:none;margin-top:7px;padding:7px 11px;background:var(--ok-hg);border-radius:8px;font-size:.93rem}
+.it.zeig .weg,body.lk .weg{display:block}
+.wahl{display:flex;flex-direction:column;gap:7px}
+.wahl button,.karten button,.reihe-pool button{appearance:none;text-align:left;border:2px solid #c3cfc9;background:#fff;border-radius:10px;padding:9px 12px;min-height:44px;cursor:pointer;color:var(--text);font-weight:500}
+.wahl button:hover,.karten button:hover,.reihe-pool button:hover{border-color:var(--haupt)}
+.wahl button.richtig,.karten button.richtig{border-color:var(--ok);background:var(--ok-hg)}
+.wahl button.falsch,.karten button.falsch{border-color:var(--nein);background:var(--nein-hg)}
+.karten{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.karten button{font-weight:700;font-size:1.02rem}
+.karten button.an{border-color:#3559A8;background:#e9f1fb}
+.karten button.an::before{content:"✓ ";color:#3559A8}
+.reihe-pool{display:flex;flex-wrap:wrap;gap:8px}
+.reihe-pool button[disabled]{opacity:.35;cursor:default}
+.reihe-ziel{display:flex;flex-direction:column;gap:5px;margin:8px 0;padding:8px;border:2px dashed #c3cfc9;border-radius:10px;min-height:48px}
+.reihe-ziel.waag{flex-direction:row;flex-wrap:wrap;align-items:center}
+.reihe-ziel span{background:#f4f7f5;border-radius:8px;padding:6px 10px;font-weight:600}
+.reihe-ziel .leer{color:var(--grau);font-weight:400;background:none}
+.pfad{font-variant-numeric:tabular-nums}
+.pfad .zeilen{display:flex;flex-direction:column;gap:3px;margin:6px 0 8px;font-size:1.12rem;font-weight:700}
+.pfad .zeilen div{display:flex;gap:14px;align-items:baseline}
+.pfad .zeilen .op{color:#3559A8;font-size:.95rem;font-weight:700}
+.pfad .optionen{display:flex;flex-wrap:wrap;gap:8px}
+.pfad .optionen button{appearance:none;border:2px solid #3559A8;background:#fff;color:#1d3a78;border-radius:10px;padding:7px 14px;min-height:44px;font-weight:700;cursor:pointer}
+.mathe{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bruch{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-size:.86em;margin:0 .1em}
+.bruch > span:first-child{border-bottom:1.5px solid currentColor;padding:0 .15em}
+.hilfe{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--linie)}
+.tippbox{display:none;margin-top:8px;background:#fff8e1;border:1px solid #f0d58a;border-radius:10px;padding:8px 12px}
+.tippbox.auf{display:block}
+.rechnung{font-family:inherit;line-height:1.7}
+
+/* ---------- Werkzeuge (Widgets) ---------- */
+.werkzeug{background:#f7faf8;border:1px solid var(--linie);border-radius:12px;padding:12px;margin:10px 0}
+.werkzeug h3{font-size:1.02rem;margin:0 0 6px}
+.werkzeug svg{width:100%;height:auto;display:block;max-height:420px}
+.regler{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0}
+.regler input[type=range]{flex:1 1 220px;min-height:36px;accent-color:var(--haupt)}
+.regler output{font-weight:800;min-width:3.5em}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.tabs button{appearance:none;border:2px solid #c3cfc9;background:#fff;border-radius:999px;padding:5px 12px;min-height:40px;font-weight:700;cursor:pointer}
+.tabs button.an{border-color:var(--dunkel);background:var(--dunkel);color:#fff}
+.anzeige{font-size:.97rem;margin-top:6px}
+table.einsetz{border-collapse:collapse;margin-top:8px;font-variant-numeric:tabular-nums;width:100%;max-width:560px}
+table.einsetz th,table.einsetz td{border:1px solid var(--linie);padding:5px 8px;text-align:center}
+table.einsetz th{background:#e8efeb}
+table.einsetz td.gl{background:var(--ok-hg)}
+table.einsetz td.ungl{background:var(--nein-hg)}
+.tabelle-wrap{overflow-x:auto}
+
+/* ---------- Checkliste ---------- */
+.ck{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px dashed var(--linie);padding:8px 0}
+.ck .ampel{display:flex;gap:6px;flex-shrink:0}
+.ck .ampel button{width:40px;height:40px;border-radius:50%;border:2px solid #c3cfc9;background:#fff;cursor:pointer;font-size:1.1rem}
+.ck .ampel button.an{border-color:#1f2a27;transform:scale(1.08)}
+.ck .ampel button[data-a="g"].an{background:#c8ecd2}.ck .ampel button[data-a="y"].an{background:#fff0b8}.ck .ampel button[data-a="r"].an{background:#f8cfca}
+.ck .hin{font-size:.82rem;color:var(--grau)}
+.wb dt{font-weight:800;margin-top:6px}.wb dd{margin:0 0 4px 0}
+details.wb-box summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+footer{padding:20px 0 40px;color:var(--grau);font-size:.88rem}
+
+/* ---------- Druck (Lehrkraft-Ansicht ?lehrkraft) ---------- */
+@media print{
+  body{background:#fff;font-size:11pt}
+  header.kopf{background:#fff}
+  .kopfbild,.hilfe,.werkzeug,.zeile button,.route,footer .knopf,#routenkarte .balken{display:none!important}
+  section.st,.karte{box-shadow:none;break-inside:auto;border-color:#999}
+  .it{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="kopf">
+  <div class="wrap">
+    <div class="kopftext">
+      <p class="kicker">Mathe 8 E · Lernlabor · KA 2 am Mi 09.12.</p>
+      <h1>Projekt Schulgarten</h1>
+      <p class="unter">Terme bauen, Gleichungen knacken, Begründen üben – fit für die Klassenarbeit „Terme und Gleichungen“.</p>
+    </div>
+    <div class="kopfbild" aria-hidden="true"><svg viewBox="0 0 520 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schulgarten mit Beeten, Plattenweg und Gerätehaus">
+  <circle cx="455" cy="42" r="24" fill="#FFD54F"/>
+  <g fill="#fff" opacity=".9"><ellipse cx="120" cy="40" rx="34" ry="12"/><ellipse cx="150" cy="34" rx="24" ry="12"/><ellipse cx="330" cy="28" rx="28" ry="10"/></g>
+  <!-- Gerätehaus -->
+  <g transform="translate(395 70)">
+    <path d="M0 50 L45 18 L90 50 Z" fill="#8D4F35"/>
+    <rect x="8" y="50" width="74" height="62" fill="#C58B5B" stroke="#8D4F35" stroke-width="3"/>
+    <rect x="34" y="72" width="22" height="40" fill="#8D4F35"/>
+    <rect x="14" y="60" width="14" height="12" fill="#E3F2FD" stroke="#8D4F35" stroke-width="2"/>
+  </g>
+  <!-- Zaun -->
+  <g stroke="#B08968" stroke-width="5" stroke-linecap="round">
+    <line x1="10" y1="122" x2="390" y2="122"/>
+    <line x1="20" y1="104" x2="20" y2="138"/><line x1="70" y1="104" x2="70" y2="138"/><line x1="120" y1="104" x2="120" y2="138"/><line x1="170" y1="104" x2="170" y2="138"/><line x1="220" y1="104" x2="220" y2="138"/><line x1="270" y1="104" x2="270" y2="138"/><line x1="320" y1="104" x2="320" y2="138"/><line x1="370" y1="104" x2="370" y2="138"/>
+  </g>
+  <!-- Gemüsebeet (Rechteck) -->
+  <g transform="translate(26 150)">
+    <rect width="190" height="62" rx="4" fill="#6D4C41"/>
+    <rect x="6" y="6" width="178" height="50" rx="2" fill="#8D6E63"/>
+    <g fill="#43A047"><circle cx="26" cy="26" r="10"/><circle cx="58" cy="30" r="11"/><circle cx="92" cy="25" r="10"/><circle cx="126" cy="31" r="11"/><circle cx="160" cy="26" r="10"/></g>
+    <g fill="#E53935"><circle cx="30" cy="22" r="3"/><circle cx="96" cy="21" r="3"/><circle cx="164" cy="22" r="3"/></g>
+    <text x="95" y="80" font-size="15" font-weight="700" text-anchor="middle" fill="#1B4D3E" font-family="system-ui,Segoe UI,Arial,sans-serif">(x + 4) m</text>
+  </g>
+  <text x="20" y="186" font-size="15" font-weight="700" text-anchor="end" fill="#1B4D3E" font-family="system-ui,Segoe UI,Arial,sans-serif">x</text>
+  <!-- Kräuterbeet (Quadrat) -->
+  <g transform="translate(250 146)">
+    <rect width="70" height="70" rx="4" fill="#6D4C41"/>
+    <rect x="6" y="6" width="58" height="58" rx="2" fill="#8D6E63"/>
+    <g fill="#7CB342"><circle cx="22" cy="22" r="8"/><circle cx="48" cy="22" r="8"/><circle cx="22" cy="48" r="8"/><circle cx="48" cy="48" r="8"/><circle cx="35" cy="35" r="7"/></g>
+    <text x="35" y="88" font-size="15" font-weight="700" text-anchor="middle" fill="#1B4D3E" font-family="system-ui,Segoe UI,Arial,sans-serif">(x + 3) m</text>
+  </g>
+  <!-- Plattenweg -->
+  <g transform="translate(340 196)" stroke="#37474F" stroke-width="2">
+    <rect x="0" y="0" width="16" height="16" fill="#90A4AE"/><rect x="16" y="0" width="16" height="16" fill="#90A4AE"/><rect x="32" y="0" width="16" height="16" fill="#90A4AE"/><rect x="48" y="0" width="16" height="16" fill="#90A4AE"/><rect x="64" y="0" width="16" height="16" fill="#90A4AE"/><rect x="80" y="0" width="16" height="16" fill="#90A4AE"/><rect x="96" y="0" width="16" height="16" fill="#90A4AE"/><rect x="112" y="0" width="16" height="16" fill="#90A4AE"/><rect x="128" y="0" width="16" height="16" fill="#90A4AE"/>
+    <rect x="0" y="16" width="16" height="16" fill="#90A4AE"/><rect x="16" y="16" width="16" height="16" fill="#C5E1A5"/><rect x="32" y="16" width="16" height="16" fill="#90A4AE"/><rect x="48" y="16" width="16" height="16" fill="#C5E1A5"/><rect x="64" y="16" width="16" height="16" fill="#90A4AE"/><rect x="80" y="16" width="16" height="16" fill="#C5E1A5"/><rect x="96" y="16" width="16" height="16" fill="#90A4AE"/><rect x="112" y="16" width="16" height="16" fill="#C5E1A5"/><rect x="128" y="16" width="16" height="16" fill="#90A4AE"/>
+    <rect x="0" y="32" width="16" height="16" fill="#90A4AE"/><rect x="16" y="32" width="16" height="16" fill="#90A4AE"/><rect x="32" y="32" width="16" height="16" fill="#90A4AE"/><rect x="48" y="32" width="16" height="16" fill="#90A4AE"/><rect x="64" y="32" width="16" height="16" fill="#90A4AE"/><rect x="80" y="32" width="16" height="16" fill="#90A4AE"/><rect x="96" y="32" width="16" height="16" fill="#90A4AE"/><rect x="112" y="32" width="16" height="16" fill="#90A4AE"/><rect x="128" y="32" width="16" height="16" fill="#90A4AE"/>
+  </g>
+</svg></div>
+  </div>
+</header>
+
+<main class="wrap" id="inhalt">
+  <div class="karte">
+    <h2 style="font-size:1.2rem">So arbeitest du im Labor</h2>
+    <div class="regeln">
+      <div><b>📓 Heft zuerst</b>Rechne jede Aufgabe im Heft – mit Rechenweg, Strich | und Probe. Tippe dann nur das Ergebnis ein.</div>
+      <div><b>✅ ❌ 🟡 Sofort-Rückmeldung</b>🟡 heißt: richtig, aber noch nicht fertig vereinfacht.</div>
+      <div><b>💡 Hilfe in Stufen</b>Erst selbst probieren, dann Tipp 1, dann Tipp 2 – den Lösungsweg erst ganz zum Schluss.</div>
+      <div><b>⌨️ Eingabe</b>x² als <b>x^2</b> oder x². Mal: 3x oder 3·x oder 3*x. Komma: 2,5. Geteilt: <b>:</b> oder /.</div>
+    </div>
+    <p class="klein" style="margin-top:10px">Dein Stand bleibt nur auf diesem Gerät gespeichert. Nichts wird verschickt. Binomische Formeln brauchst du hier nicht – du rechnest immer „jeder mit jedem“.</p>
+  </div>
+
+  <div class="karte" id="routenkarte">
+    <div class="karte-titel"><h2 style="font-size:1.2rem;margin:0">🗺️ Lageplan</h2><span class="gesamt" id="gesamt"></span></div>
+    <div class="balken"><div id="gesamtbalken"></div></div>
+    <div class="kacheln" id="kacheln"></div>
+    <div class="route" id="route" aria-live="polite"></div>
+  </div>
+
+  <div id="stationen"></div>
+
+  <div class="karte">
+    <details class="wb-box">
+      <summary>📖 Wörter-Hilfe: Was heißt das?</summary>
+      <dl class="wb">
+        <dt>Term</dt><dd>Rechenausdruck mit Zahlen und Variablen, z. B. 2x + 6. Ein Term hat kein Gleichheitszeichen.</dd>
+        <dt>gleichwertig</dt><dd>Zwei Terme sind gleichwertig, wenn sie für <b>jede</b> Zahl denselben Wert haben.</dd>
+        <dt>vereinfachen / zusammenfassen</dt><dd>Gleichartige Glieder addieren: 3x + 5x = 8x.</dd>
+        <dt>ausmultiplizieren</dt><dd>Klammern auflösen: 2 · (x + 3) = 2x + 6. Bei Summe mal Summe: jeder mit jedem.</dd>
+        <dt>Äquivalenzumformung</dt><dd>Auf beiden Seiten der Gleichung dasselbe tun (z. B. | − 3x). Die Lösung bleibt gleich.</dd>
+        <dt>Probe</dt><dd>Die Lösung in die Ausgangsgleichung einsetzen. Links und rechts muss dasselbe herauskommen.</dd>
+        <dt>Formel umstellen</dt><dd>Die Formel so umformen, dass die gesuchte Größe allein auf einer Seite steht.</dd>
+        <dt>Berechne · Bestimme</dt><dd>Berechne: Rechenweg aufschreiben. Bestimme: Weg ist frei wählbar, aber er muss nachvollziehbar sein (z. B. mit einer Gleichung).</dd>
+        <dt>Begründe · Überprüfe · Erkläre</dt><dd>Begründe: mit Rechnung oder Argument zeigen, warum etwas stimmt. Überprüfe: rechnen und entscheiden. Erkläre: in ganzen Sätzen beschreiben, z. B. an der Zeichnung.</dd>
+      </dl>
+    </details>
+  </div>
+</main>
+<footer class="wrap">
+  <p>Lernlabor „Projekt Schulgarten“ · Mathematik E-Kurs 8 · Vorbereitung auf die 2. Klassenarbeit (Terme und Gleichungen) · Stand 07.12.2026</p>
+  <p><button type="button" class="knopf klein" id="reset">Alle Eingaben auf diesem Gerät löschen</button></p>
+</footer>
+<script>
+/* =====================================================================
+   TERM-KERN · liest Schülereingaben ohne eval()
+   Kann: Zahlen (Komma oder Punkt), Variablen (ein Buchstabe), + − · : ( ) ^ ² ³,
+   Malpunkt darf fehlen (3x, 2(x+1), (x+1)(x+2)).
+   - polynom(s)       → Polynom {Monom: Koeffizient}, z. B. {"x^2":1,"x^1":5,"":4}
+   - gleichPoly(p,q)  → gleichwertig?
+   - vereinfacht(s,p) → ist die Eingabe fertig zusammengefasst / ausmultipliziert?
+   - wert(ast, env)   → Zahlwert (für Formeln mit Division durch Variablen)
+   ===================================================================== */
+var TERM = (function () {
+  function norm(s, gross) {
+    s = String(s).replace(/[−–—]/g, '-').replace(/[·×∙⋅*]/g, '*').replace(/[:÷]/g, '/')
+      .replace(/²/g, '^2').replace(/³/g, '^3').replace(/,/g, '.').replace(/\s+/g, '');
+    return gross ? s : s.toLowerCase();
+  }
+  function tokens(s) {
+    var t = [], i = 0;
+    while (i < s.length) {
+      var c = s[i];
+      if (/[0-9.]/.test(c)) {
+        var j = i; while (j < s.length && /[0-9.]/.test(s[j])) j++;
+        var z = s.slice(i, j); if ((z.match(/\./g) || []).length > 1 || z === '.') throw 'Zahl';
+        t.push({ z: parseFloat(z) }); i = j;
+      } else if (/[a-zA-Z]/.test(c)) { t.push({ v: c }); i++; }
+      else if ('+-*/^()'.indexOf(c) >= 0) { t.push({ o: c }); i++; }
+      else throw 'Zeichen';
+    }
+    var u = [];
+    t.forEach(function (a) {
+      var b = u[u.length - 1];
+      if (b && (b.z != null || b.v || b.o === ')') && (a.z != null || a.v || a.o === '(')) u.push({ o: '*', imp: true });
+      u.push(a);
+    });
+    return u;
+  }
+  function parse(s, gross) {
+    var t = tokens(norm(s, gross)), p = 0;
+    if (!t.length) throw 'leer';
+    function A() { var v = M(); while (p < t.length && (t[p].o === '+' || t[p].o === '-')) { var o = t[p++].o; v = { k: o, a: v, b: M() }; } return v; }
+    function M() { var v = U(); while (p < t.length && (t[p].o === '*' || t[p].o === '/')) { var o = t[p++].o; v = { k: o, a: v, b: U() }; } return v; }
+    function U() { if (p < t.length && t[p].o === '-') { p++; return { k: 'neg', a: U() }; } if (p < t.length && t[p].o === '+') { p++; return U(); } return P(); }
+    function P() { var v = F(); if (p < t.length && t[p].o === '^') { p++; v = { k: '^', a: v, b: U() }; } return v; }
+    function F() {
+      var a = t[p++]; if (!a) throw 'kurz';
+      if (a.z != null) return { k: 'n', z: a.z };
+      if (a.v) return { k: 'v', n: a.v };
+      if (a.o === '(') { var v = A(); if (!t[p] || t[p].o !== ')') throw 'Klammer'; p++; return v; }
+      throw 'Fehler';
+    }
+    var v = A(); if (p < t.length) throw 'Rest'; return v;
+  }
+  /* ---------- Polynome ---------- */
+  function key(m) { return Object.keys(m).filter(function (k) { return m[k]; }).sort().map(function (k) { return k + '^' + m[k]; }).join('*'); }
+  function unkey(k) { var m = {}; if (!k) return m; k.split('*').forEach(function (f) { var q = f.split('^'); m[q[0]] = +q[1]; }); return m; }
+  function sauber(p) { var q = {}; for (var k in p) if (Math.abs(p[k]) > 1e-10) q[k] = p[k]; return q; }
+  function add(p, q, f) { var r = {}, k; for (k in p) r[k] = p[k]; for (k in q) r[k] = (r[k] || 0) + f * q[k]; return sauber(r); }
+  function mul(p, q) {
+    var r = {};
+    for (var a in p) for (var b in q) {
+      var ma = unkey(a), mb = unkey(b), m = {}, k;
+      for (k in ma) m[k] = ma[k]; for (k in mb) m[k] = (m[k] || 0) + mb[k];
+      var kk = key(m); r[kk] = (r[kk] || 0) + p[a] * q[b];
+    }
+    return sauber(r);
+  }
+  function konst(p) { var ks = Object.keys(p); if (!ks.length) return 0; if (ks.length === 1 && ks[0] === '') return p['']; return null; }
+  function poly(n) {
+    switch (n.k) {
+      case 'n': var c = {}; if (n.z) c[''] = n.z; return c;
+      case 'v': var v = {}; v[n.n + '^1'] = 1; return v;
+      case '+': return add(poly(n.a), poly(n.b), 1);
+      case '-': return add(poly(n.a), poly(n.b), -1);
+      case 'neg': return add({}, poly(n.a), -1);
+      case '*': return mul(poly(n.a), poly(n.b));
+      case '/': var d = konst(poly(n.b)); if (d === null || d === 0) throw 'teilen'; return mul(poly(n.a), { '': 1 / d });
+      case '^': var e = konst(poly(n.b)); if (e === null || e < 0 || e > 8 || Math.round(e) !== e) throw 'hoch';
+        var r = { '': 1 }, b = poly(n.a); for (var i = 0; i < e; i++) r = mul(r, b); return r;
+    }
+    throw 'Knoten';
+  }
+  function polynom(s, gross) { return poly(parse(s, gross)); }
+  function gleichPoly(p, q) { var d = add(p, q, -1); for (var k in d) if (Math.abs(d[k]) > 1e-9) return false; return true; }
+  /* Fertig vereinfacht? Keine Klammern, jeder Summand höchstens eine Zahl und jede Variable höchstens einmal,
+     und so viele Summanden wie das Polynom Glieder hat. */
+  function vereinfacht(s, p) {
+    var n = norm(s);
+    if (/[()]/.test(n)) return false;
+    var teile = n.replace(/\^-/g, '^~').split(/(?=[+-])/).filter(function (x) { return x && x !== '+' && x !== '-'; });
+    var anzahl = Object.keys(p).length || 1;
+    if (teile.length !== anzahl) return false;
+    for (var i = 0; i < teile.length; i++) {
+      var z = teile[i].replace(/\^\d+/g, ''), zahlen = (z.match(/\d+(\.\d+)?/g) || []).length;
+      if (zahlen > 1) return false;
+      var bs = z.match(/[a-z]/g) || [], ges = {};
+      for (var j = 0; j < bs.length; j++) { if (ges[bs[j]]) return false; ges[bs[j]] = 1; }
+    }
+    return true;
+  }
+  /* ---------- Zahlwerte ---------- */
+  function wert(n, env) {
+    switch (n.k) {
+      case 'n': return n.z;
+      case 'v': if (!(n.n in env)) throw 'Variable ' + n.n; return env[n.n];
+      case '+': return wert(n.a, env) + wert(n.b, env);
+      case '-': return wert(n.a, env) - wert(n.b, env);
+      case 'neg': return -wert(n.a, env);
+      case '*': return wert(n.a, env) * wert(n.b, env);
+      case '/': return wert(n.a, env) / wert(n.b, env);
+      case '^': return Math.pow(wert(n.a, env), wert(n.b, env));
+    }
+    throw 'Knoten';
+  }
+  function variablen(n, out) { out = out || {}; if (n.k === 'v') out[n.n] = 1; if (n.a) variablen(n.a, out); if (n.b) variablen(n.b, out); return out; }
+  function zahl(s) {
+    s = String(s).replace(/[−–]/g, '-').replace(/\s/g, '').replace(/,/g, '.');
+    var f = s.match(/^[a-z]?=?(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/i); if (f) return parseFloat(f[1]) / parseFloat(f[2]);
+    var m = s.match(/-?\d+(?:\.\d+)?/g); return m ? parseFloat(m[m.length - 1]) : NaN;
+  }
+  /* Formel prüfen: it.ziel = gesuchte Größe, it.probe(r) liefert passende Werte für alle Größen */
+  function formel(eingabe, it) {
+    var s = norm(eingabe, true), teile = s.split('=');
+    if (teile.length > 2) return { ok: false, m: '☝️ Bitte nur ein Gleichheitszeichen.' };
+    var ausdruck = teile[0];
+    if (teile.length === 2) {
+      if (teile[0] === it.ziel) ausdruck = teile[1];
+      else if (teile[1] === it.ziel) ausdruck = teile[0];
+      else return { ok: false, m: '☝️ Auf einer Seite soll nur <b>' + it.ziel + '</b> stehen, z. B. ' + it.ziel + ' = …' };
+    }
+    var ast;
+    try { ast = parse(ausdruck, true); } catch (e) { return { ok: false, lesen: true, m: '☝️ Das kann ich nicht lesen. Beispiel: ' + it.ziel + ' = (u − 2a) : 2' }; }
+    var vs = variablen(ast);
+    if (vs[it.ziel]) return { ok: false, m: '❌ Auf der anderen Seite darf <b>' + it.ziel + '</b> nicht mehr vorkommen.' };
+    var erlaubt = it.probe(function () { return 1; });
+    for (var v in vs) if (!(v in erlaubt)) {
+      var hinweis = (v.toLowerCase() in erlaubt || v.toUpperCase() in erlaubt) ? ' Achte auf Groß- und Kleinschreibung.' : '';
+      return { ok: false, m: '❌ In dieser Formel gibt es kein <b>' + v + '</b>.' + hinweis };
+    }
+    function stimmt(a) {
+      for (var k = 0; k < 6; k++) {
+        var env = it.probe(function () { return Math.round((1.5 + Math.random() * 9) * 100) / 100; });
+        var soll = env[it.ziel], ist;
+        try { ist = wert(a, env); } catch (e) { return false; }
+        if (!isFinite(ist) || Math.abs(ist - soll) > 1e-6 * Math.max(1, Math.abs(soll))) return false;
+      }
+      return true;
+    }
+    if (stimmt(ast)) return { ok: true };
+    var fe = it.fehler || [];
+    for (var i = 0; i < fe.length; i++) {
+      try { var fa = parse(fe[i].t, true); var gleich = true;
+        for (var k = 0; k < 5; k++) { var env = it.probe(function () { return 1.5 + Math.random() * 9; }); if (Math.abs(wert(fa, env) - wert(ast, env)) > 1e-6) { gleich = false; break; } }
+        if (gleich) return { ok: false, m: '❌ ' + fe[i].m }; } catch (e) {}
+    }
+    return { ok: false, m: '❌ Noch nicht. Mach die Probe mit Zahlen: Setze für die anderen Buchstaben Zahlen ein.' };
+  }
+  return { norm: norm, parse: parse, polynom: polynom, gleichPoly: gleichPoly, vereinfacht: vereinfacht, wert: wert, variablen: variablen, zahl: zahl, formel: formel };
+})();
+
+</script>
+<script>
+/* =====================================================================
+   AUFGABEN DES LABORS – hier zentral änderbar
+   Typen: zahl · term (modus 'einfach' = muss fertig vereinfacht sein, 'frei' = jede gleichwertige Form)
+          formel · wahl · mehr (mehrere richtig) · reihe (Reihenfolge) · pfad (Umstell-Pfad)
+   fehler: typische Fehlerbilder mit eigener Rückmeldung (t = Term bzw. v = Zahl)
+   ===================================================================== */
+function B(z, n) { return '<span class="bruch"><span>' + z + '</span><span>' + n + '</span></span>'; }
+var STATIONEN = [
+{ id: 'S', icon: '🧭', titel: 'Startcheck: Wo stehst du?', stufe: 0, teil: '5 Minuten · ohne Taschenrechner',
+  story: 'Bevor die Bauarbeiten im Schulgarten starten, prüft die Bauleitung ihr Team. Sechs kurze Aufgaben – danach zeigt dir der Lageplan oben deine persönliche Route.',
+  auftrag: 'Rechne im Heft. Tippe nur das Ergebnis ein. Ehrlich bleiben: Der Check soll zeigen, was du noch üben solltest.',
+  aufgaben: [
+    { id: 'd1', typ: 'zahl', route: 'A', frage: '(−3) · (−4) − 5', l: 7, weg: '(−3) · (−4) = 12 · 12 − 5 = 7' },
+    { id: 'd2', typ: 'zahl', route: 'A', frage: 'Ein Rechteck hat a = 6 cm und A = 42 cm². Wie lang ist b (in cm)?', l: 7, weg: 'A = a · b → 42 = 6 · b → b = 42 : 6 = 7 cm' },
+    { id: 'd3', typ: 'term', modus: 'einfach', route: 'B', frage: 'Vereinfache: 3x · 2x', l: '6x^2', loes: '6x²', weg: '3 · 2 = 6 und x · x = x² → 6x²',
+      fehler: [{ t: '5x', m: 'Du hast addiert. Bei „·“ wird multipliziert: x · x = x².' }, { t: '6x', m: 'Fast! x · x ist nicht x, sondern x².' }] },
+    { id: 'd4', typ: 'term', modus: 'einfach', route: 'C', frage: 'Multipliziere aus: (x + 2) · (x + 5)', l: 'x^2+7x+10', loes: 'x² + 7x + 10', weg: 'Jeder mit jedem: x · x + x · 5 + 2 · x + 2 · 5 = x² + 5x + 2x + 10 = x² + 7x + 10',
+      fehler: [{ t: 'x^2+10', m: 'Es fehlen zwei Produkte: x · 5 und 2 · x. Jeder mit jedem – das sind 4 Produkte!' }, { t: '2x+7', m: 'Du hast addiert. Hier wird multipliziert: jeder mit jedem.' }] },
+    { id: 'd5', typ: 'zahl', route: 'E', frage: 'Löse: 5x − 4 = 2x + 11', l: 5, weg: '| − 2x → 3x − 4 = 11 | + 4 → 3x = 15 | : 3 → x = 5 · Probe: 21 = 21 ✓' },
+    { id: 'd6', typ: 'formel', route: 'F', ziel: 'b', frage: 'Stelle die Formel A = a · b nach b um. (Eingabe z. B. b = …)', probe: function (r) { var a = r(), b = r(); return { a: a, b: b, A: a * b }; }, loes: 'b = A : a', weg: 'A = a · b | : a → A : a = b → b = A : a',
+      fehler: [{ t: 'A*a', m: 'a wird mit b multipliziert. Die Gegenoperation ist geteilt: b = A : a.' }, { t: 'a/A', m: 'Vertauscht: A wird durch a geteilt, also b = A : a.' }] }
+  ] },
+
+{ id: 'A', icon: '🧰', titel: 'Werkzeugkiste: Rechnen ohne Taschenrechner', stufe: 1, teil: 'Teil 1 · ohne Taschenrechner',
+  story: 'Im Werkzeugschuppen liegt kein Taschenrechner. Hier wird im Kopf gerechnet – schnell und sicher.',
+  merk: '<b>Vorzeichen:</b> Bei · und : ergeben gleiche Vorzeichen Plus, verschiedene Minus. <b>Punkt vor Strich</b>, Klammern zuerst.<br><b>Rechteck:</b> u = 2a + 2b · A = a · b · <b>Quadrat:</b> u = 4a · A = a · a',
+  auftrag: 'Rechne im Kopf oder im Heft. Tippe nur das Ergebnis ein (ohne Einheit geht auch).',
+  aufgaben: [
+    { id: 'a1', typ: 'zahl', frage: '−6 + 15', l: 9, weg: 'Von −6 aus 15 Schritte nach rechts: 9' },
+    { id: 'a2', typ: 'zahl', frage: '(−8) · (−5)', l: 40, weg: 'Minus mal Minus ergibt Plus: 40' },
+    { id: 'a3', typ: 'zahl', frage: '−3 − 9', l: -12, weg: 'Von −3 aus 9 Schritte nach links: −12', fehler: [{ v: -6, m: 'Vorsicht: −3 − 9 – beide Zahlen gehen nach links.' }] },
+    { id: 'a4', typ: 'zahl', frage: '54 : (−6)', l: -9, weg: 'Plus geteilt durch Minus ergibt Minus: −9' },
+    { id: 'a5', typ: 'zahl', frage: '20 − 4 · 3', l: 8, weg: 'Punkt vor Strich: 4 · 3 = 12 · 20 − 12 = 8', fehler: [{ v: 48, m: 'Punkt vor Strich! Erst 4 · 3, dann subtrahieren.' }] },
+    { id: 'a6', typ: 'zahl', frage: '(−2)³', l: -8, weg: '(−2) · (−2) · (−2) = 4 · (−2) = −8', fehler: [{ v: -6, m: '(−2)³ heißt (−2) · (−2) · (−2), nicht 3 · (−2).' }, { v: 8, m: 'Drei Minuszeichen beim Malnehmen: Das Ergebnis ist negativ.' }] },
+    { id: 'a7', typ: 'zahl', frage: 'Rechteck: a = 9 cm, b = 4 cm. Wie groß ist der Umfang u (in cm)?', l: 26, weg: 'u = 2 · 9 cm + 2 · 4 cm = 18 cm + 8 cm = 26 cm',
+      fehler: [{ v: 36, m: '36 ist der Flächeninhalt (in cm²). Gefragt ist der Umfang: u = 2a + 2b.' }, { v: 13, m: 'Das ist nur a + b. Ein Rechteck hat vier Seiten: u = 2a + 2b.' }] },
+    { id: 'a8', typ: 'zahl', frage: 'Rechteck: a = 8 cm, u = 30 cm. Wie lang ist b (in cm)?', l: 7, weg: '2 · 8 cm = 16 cm · 30 cm − 16 cm = 14 cm · 14 cm : 2 = 7 cm',
+      fehler: [{ v: 14, m: '14 cm sind beide Seiten b zusammen. Teile noch durch 2.' }, { v: 22, m: 'Ein Rechteck hat zwei Seiten a: 30 − 2 · 8 = 14, dann : 2.' }] },
+    { id: 'a9', typ: 'zahl', frage: 'Rechteck: b = 5 cm, A = 45 cm². Wie lang ist a (in cm)?', l: 9, weg: 'A = a · b → 45 = a · 5 → a = 45 : 5 = 9 cm' },
+    { id: 'a10', typ: 'zahl', frage: 'Ein Quadrat hat den Umfang 36 cm. Wie groß ist sein Flächeninhalt (in cm²)?', l: 81, weg: 'a = 36 cm : 4 = 9 cm · A = 9 cm · 9 cm = 81 cm²', fehler: [{ v: 9, m: '9 cm ist die Seitenlänge. Gefragt ist der Flächeninhalt: a · a.' }] },
+    { id: 'a11', typ: 'reihe', frage: 'Ordne der Größe nach. Tippe die Zahlen nacheinander an – beginne mit der <b>kleinsten</b>.', teile: [B(1, 2), '0,55', '58 %', B(3, 5), '0,65'], waag: true,
+      weg: 'Alles als Dezimalzahl: ' + B(1, 2) + ' = 0,5 · 0,55 · 58 % = 0,58 · ' + B(3, 5) + ' = 0,6 · 0,65 → ' + B(1, 2) + ' &lt; 0,55 &lt; 58 % &lt; ' + B(3, 5) + ' &lt; 0,65' },
+    { id: 'a12', typ: 'zahl', frage: '3 Säcke Blumenerde kosten 13,50 €. Was kosten 5 Säcke (in €)?', l: 22.5, weg: '1 Sack: 13,50 € : 3 = 4,50 € · 5 Säcke: 5 · 4,50 € = 22,50 €' },
+    { id: 'a13', typ: 'zahl', frage: '6 Tulpenzwiebeln kosten 4,20 €. Was kosten 15 Tulpenzwiebeln (in €)?', l: 10.5, weg: '1 Zwiebel: 4,20 € : 6 = 0,70 € · 15 Zwiebeln: 15 · 0,70 € = 10,50 €' }
+  ],
+  tipps: ['Vorzeichen: Stell dir den Zahlenstrahl vor. Bei · und : zuerst das Vorzeichen bestimmen, dann rechnen. Zum Ordnen: Schreibe alles als Dezimalzahl (58 % = 0,58).',
+    'Rechteck rückwärts: Vom Umfang zuerst die beiden bekannten Seiten abziehen, dann durch 2 teilen. Aus dem Flächeninhalt: A : bekannte Seite. Dreisatz: erst den Preis für 1 Stück, dann für viele.'] },
+
+{ id: 'B', icon: '🔍', titel: 'Term-Detektor: vereinfachen und vergleichen', stufe: 1, teil: 'Teil 1 · ohne Taschenrechner',
+  story: 'Auf den Bauplänen stehen lange Terme. Die Detektivinnen und Detektive machen sie kurz – und finden heraus, welche Terme dasselbe bedeuten.',
+  merk: '<b>Zusammenfassen:</b> nur Gleichartiges – 5x + 3x = 8x, aber 5x + 3y bleibt.<br><b>Malnehmen:</b> Zahl mal Zahl, x mal x = x² – also 4x · 3x = 12x².<br><b>Minus vor der Klammer:</b> Klammer weg, alle Vorzeichen in der Klammer umdrehen.',
+  auftrag: 'Vereinfache so weit wie möglich. Eingabe-Beispiel: 2x + 6y oder 12x^2.',
+  werkzeug: 'einsetz',
+  aufgaben: [
+    { id: 'b1', typ: 'term', modus: 'einfach', frage: '5x + 2y − 3x + 4y', l: '2x+6y', loes: '2x + 6y', weg: 'x-Glieder: 5x − 3x = 2x · y-Glieder: 2y + 4y = 6y → 2x + 6y', fehler: [{ t: '8xy', m: 'x und y sind nicht gleichartig. Fasse x mit x und y mit y zusammen.' }] },
+    { id: 'b2', typ: 'term', modus: 'einfach', frage: '4x · 3x', l: '12x^2', loes: '12x²', weg: '4 · 3 = 12 · x · x = x² → 12x²', fehler: [{ t: '7x', m: 'Das ist eine Malaufgabe, kein Plus.' }, { t: '12x', m: 'x · x = x²' }, { t: '7x^2', m: 'Die Zahlen werden auch multipliziert: 4 · 3 = 12.' }] },
+    { id: 'b3', typ: 'term', modus: 'einfach', frage: '2x · x · 3', l: '6x^2', loes: '6x²', weg: '2 · 3 = 6 · x · x = x² → 6x²', fehler: [{ t: '6x', m: 'Es kommt zweimal x vor: x · x = x².' }] },
+    { id: 'b4', typ: 'term', modus: 'einfach', frage: '9 − (5 − y)', l: '4+y', loes: '4 + y', weg: 'Minusklammer: 9 − 5 + y = 4 + y', fehler: [{ t: '4-y', m: 'Minus vor der Klammer dreht alle Vorzeichen um: −(5 − y) = −5 + y.' }] },
+    { id: 'b5', typ: 'term', modus: 'einfach', frage: '−3 · (2x − 4)', l: '-6x+12', loes: '−6x + 12', weg: '(−3) · 2x = −6x · (−3) · (−4) = +12 → −6x + 12', fehler: [{ t: '-6x-12', m: '(−3) · (−4) ist Plus: +12.' }, { t: '-6x-4', m: 'Auch die −4 wird mit −3 multipliziert.' }] },
+    { id: 'b6', typ: 'term', modus: 'einfach', frage: '3x − (x − 7)', l: '2x+7', loes: '2x + 7', weg: '3x − x + 7 = 2x + 7', fehler: [{ t: '2x-7', m: 'Minus vor der Klammer: −(x − 7) = −x + 7.' }] },
+    { id: 'b7', typ: 'mehr', frage: 'Welche Kärtchen sind gleichwertig zu <span class="mathe">−2 · (x − 3)</span>? Tippe alle passenden an, dann „prüfen“.',
+      opts: ['−2x − 6', '−2x + 6', '6 − 2x', '2x − 6', '−(2x − 6)', '−2x + 3', '−x − x + 6'], r: [1, 2, 4, 6],
+      weg: '−2 · (x − 3) = −2x + 6. Gleichwertig sind: −2x + 6 · 6 − 2x (nur umgestellt) · −(2x − 6) = −2x + 6 · −x − x + 6 = −2x + 6' },
+    { id: 'b8', typ: 'wahl', frage: 'Lena setzt x = 2 ein: x² ergibt 4 und 2x ergibt auch 4. Sie sagt: „Also sind x² und 2x gleichwertig.“ Hat Lena recht?',
+      opts: ['Ja – sie hat es ja ausprobiert.', 'Nein – bei x = 3 ist x² = 9, aber 2x = 6. Ein einziges Gegenbeispiel reicht.', 'Ja – weil in beiden Termen eine 2 vorkommt.'], r: 1,
+      fb: ['Ein Beispiel reicht nicht. Probiere mit der Einsetz-Maschine x = 3.', '', 'Das ist kein mathematischer Grund. Setze eine andere Zahl ein.'],
+      weg: 'Gleichwertig heißt: für <b>jede</b> Zahl gleich. Ein Beispiel beweist das nicht. Ein Gegenbeispiel (x = 3) widerlegt es.' }
+  ],
+  tipps: ['Sortiere zuerst: Was gehört zusammen? Nur gleichartige Glieder (x mit x, y mit y, Zahlen mit Zahlen) kannst du zusammenfassen.',
+    'Bei „·“: Zahl mal Zahl, x mal x = x². Minus vor der Klammer: jedes Vorzeichen in der Klammer umdrehen. Prüfe mit der Einsetz-Maschine: Setze für x Zahlen ein.'] },
+
+{ id: 'C', icon: '🌱', titel: 'Beete-Baustelle: Flächen als Terme', stufe: 2, teil: 'Teil 2 · Terme aufstellen und ausmultiplizieren',
+  story: 'Die Klasse plant neue Beete. Wie groß sie genau werden, steht noch nicht fest – deshalb rechnet die Bauleitung mit x.',
+  merk: '<b>Summe mal Summe: jeder mit jedem!</b> (x + 4) · (x + 1) = x · x + x · 1 + 4 · x + 4 · 1 = x² + 5x + 4.<br>Am Rechteck siehst du die vier Teilflächen. Ein Quadrat (x + 3) · (x + 3) rechnest du genauso.',
+  auftrag: 'Stelle die Terme im Heft auf, multipliziere aus und fasse zusammen. Eingabe z. B. x^2 + 5x + 4.',
+  werkzeug: 'flaeche',
+  aufgaben: [
+    { id: 'c1', typ: 'term', modus: 'einfach', frage: 'Beet 1 ist ein Rechteck mit den Seiten <b>2x</b> m und <b>(x + 3)</b> m. Stelle einen Term für den <b>Umfang</b> auf und vereinfache ihn.', l: '6x+6', loes: '6x + 6', weg: 'u = 2 · 2x + 2 · (x + 3) = 4x + 2x + 6 = 6x + 6',
+      fehler: [{ t: '3x+3', m: 'Das ist nur eine Länge plus eine Breite. Ein Rechteck hat vier Seiten.' }, { t: '2x^2+6x', m: 'Das ist der Flächeninhalt. Gefragt ist der Umfang.' }, { t: '6x+3', m: '2 · (x + 3) = 2x + 6 – auch die 3 wird verdoppelt.' }] },
+    { id: 'c2', typ: 'term', modus: 'einfach', frage: 'Stelle einen Term für den <b>Flächeninhalt</b> von Beet 1 auf und multipliziere aus.', l: '2x^2+6x', loes: '2x² + 6x', weg: 'A = 2x · (x + 3) = 2x · x + 2x · 3 = 2x² + 6x',
+      fehler: [{ t: '2x^2+3', m: '2x wird mit jedem Summanden in der Klammer multipliziert: 2x · 3 = 6x.' }, { t: '6x+6', m: 'Das ist der Umfang. Für die Fläche gilt: Länge mal Breite.' }, { t: '2x+6', m: '2x · x = 2x², nicht 2x.' }] },
+    { id: 'c3', typ: 'zahl', frage: 'Wie groß ist Beet 1 für x = 4 (in m²)? Rechne mit deinem Term. Kontrolle: Die Seiten sind dann 8 m und 7 m.', l: 56, weg: '2 · 4² + 6 · 4 = 2 · 16 + 24 = 56 m² ✓ (8 m · 7 m = 56 m²)',
+      fehler: [{ v: 88, m: 'Achtung: 2x² heißt 2 · x · x = 2 · 16 = 32 – nicht (2 · 4)².' }, { v: 30, m: 'Das ist der Umfang. Gefragt ist der Flächeninhalt.' }] },
+    { id: 'c4', typ: 'term', modus: 'einfach', frage: 'Beet 2 hat die Seiten <b>(x + 4)</b> m und <b>(x + 1)</b> m. Nutze das Flächenmodell oben und multipliziere aus.', l: 'x^2+5x+4', loes: 'x² + 5x + 4', weg: 'Teilflächen: x · x = x² · x · 1 = x · 4 · x = 4x · 4 · 1 = 4 → x² + x + 4x + 4 = x² + 5x + 4',
+      fehler: [{ t: 'x^2+4', m: 'Im Flächenmodell siehst du 4 Teilflächen. Dir fehlen die zwei Streifen x und 4x.' }, { t: '2x+5', m: 'Das ist x + 4 + x + 1 – also plus statt mal.' }, { t: 'x^2+4x+4', m: 'Fast: Der schmale Streifen x · 1 = x fehlt noch.' }] },
+    { id: 'c5', typ: 'term', modus: 'einfach', frage: 'Das Blumenbeet ist ein <b>Quadrat</b> mit der Seite <b>(x + 3)</b> m. Multipliziere (x + 3) · (x + 3) aus – jeder mit jedem.', l: 'x^2+6x+9', loes: 'x² + 6x + 9', weg: 'x · x + x · 3 + 3 · x + 3 · 3 = x² + 3x + 3x + 9 = x² + 6x + 9',
+      fehler: [{ t: 'x^2+9', m: 'Es fehlen die zwei Streifen 3x und 3x. Schau dir das Quadrat im Flächenmodell an.' }, { t: 'x^2+3x+9', m: 'Es gibt zwei Streifen mit 3x – zusammen 6x.' }, { t: '4x+12', m: 'Das ist der Umfang. Gefragt ist der Flächeninhalt.' }] },
+    { id: 'c6', typ: 'wahl', frage: 'Tim schreibt: (x + 3) · (x + 3) = x² + 9. Was sagst du zu Tim?',
+      opts: ['Stimmt.', 'Stimmt nicht: Es fehlen die beiden Streifen 3x und 3x. Für x = 2 hat das Quadrat 5 · 5 = 25, Tims Term ergibt nur 13.', 'Stimmt nicht: Richtig wäre x² + 6.'], r: 1,
+      fb: ['Setze x = 2 ein und vergleiche: 5 · 5 = ? und 2² + 9 = ?', '', 'Rechne jeder mit jedem: vier Produkte.'],
+      weg: 'Jeder mit jedem: vier Produkte. (x + 3)(x + 3) = x² + 6x + 9. Probe mit x = 2: 25 = 4 + 12 + 9 ✓' },
+    { id: 'c7', typ: 'term', modus: 'einfach', stern: 3, frage: '★★★ Multipliziere aus: (x − 2) · (x + 6)', l: 'x^2+4x-12', loes: 'x² + 4x − 12', weg: 'x · x + x · 6 − 2 · x − 2 · 6 = x² + 6x − 2x − 12 = x² + 4x − 12',
+      fehler: [{ t: 'x^2+4x+12', m: '(−2) · 6 = −12.' }, { t: 'x^2-12', m: 'Jeder mit jedem: Es fehlen x · 6 und (−2) · x.' }, { t: 'x^2+8x-12', m: '(−2) · x = −2x. Also 6x − 2x = 4x.' }] },
+    { id: 'c8', typ: 'term', modus: 'einfach', stern: 3, frage: '★★★ Multipliziere aus: (2x + 1) · (x + 3)', l: '2x^2+7x+3', loes: '2x² + 7x + 3', weg: '2x · x + 2x · 3 + 1 · x + 1 · 3 = 2x² + 6x + x + 3 = 2x² + 7x + 3' }
+  ],
+  tipps: ['Umfang: alle vier Seiten addieren (u = 2 · Länge + 2 · Breite). Flächeninhalt: Länge · Breite – danach ausmultiplizieren.',
+    'Zeichne ein Rechteck und teile jede Seite in ihre Summanden (z. B. x und 4 bzw. x und 1). Jede Teilfläche ist ein Produkt. Addiere alle Teilflächen und fasse zusammen.'] },
+
+{ id: 'D', icon: '⚖️', titel: 'Stimmt das immer? Begründen mit Termen', stufe: 2, teil: 'Teil 2 · Begründen',
+  story: 'Im Garten wird gestritten: Wer hat recht? Hier zählt kein Raten – nur eine Begründung mit Termen.',
+  merk: '<b>„Immer“ zeigen:</b> Terme aufstellen, vereinfachen, vergleichen – zum Beispiel die Differenz bilden. Bleibt nur eine Zahl ohne x übrig, gilt die Aussage für <b>jedes</b> x.<br><b>„Nicht immer“ zeigen:</b> Ein einziges Gegenbeispiel reicht.<br>Zahlenbeispiele sind gut zum Prüfen – ein Beweis für „immer“ sind sie nicht.',
+  auftrag: 'Rechne im Heft. Schreibe am Ende einen Satz: „… hat (nicht) recht, weil …“.',
+  aufgaben: [
+    { id: 'e1', typ: 'term', modus: 'einfach', frage: 'Emma sagt: „Das Quadratbeet mit der Seite (x + 3) m ist <b>immer genau 9 m²</b> größer als das Rechteckbeet mit den Seiten x m und (x + 6) m.“<br>a) Flächenterm des <b>Rechtecks</b>, ausmultipliziert:', l: 'x^2+6x', loes: 'x² + 6x', weg: 'x · (x + 6) = x² + 6x' },
+    { id: 'e2', typ: 'term', modus: 'einfach', frage: 'b) Flächenterm des <b>Quadrats</b>, ausmultipliziert:', l: 'x^2+6x+9', loes: 'x² + 6x + 9', weg: '(x + 3) · (x + 3) = x² + 3x + 3x + 9 = x² + 6x + 9', fehler: [{ t: 'x^2+9', m: 'Jeder mit jedem: Es fehlen 3x und 3x.' }] },
+    { id: 'e3', typ: 'term', modus: 'einfach', frage: 'c) Bilde die Differenz: Quadrat − Rechteck =', l: '9', loes: '9', weg: '(x² + 6x + 9) − (x² + 6x) = x² + 6x + 9 − x² − 6x = 9',
+      fehler: [{ t: '2x^2+12x+9', m: 'Du hast addiert. Differenz heißt: Quadrat − Rechteck. Die Minusklammer dreht alle Vorzeichen um.' }, { t: '-9', m: 'Andersherum: Quadrat − Rechteck.' }] },
+    { id: 'e4', typ: 'wahl', frage: 'd) Welche Begründung ist ein echter Beweis für Emmas Aussage?',
+      opts: ['Ich habe x = 1, x = 2 und x = 5 eingesetzt. Es kam jedes Mal 9 heraus.', '(x² + 6x + 9) − (x² + 6x) = 9. In der Differenz kommt kein x mehr vor. Also ist das Quadrat für jedes x genau 9 m² größer.', 'Das Quadrat sieht größer aus.'], r: 1,
+      fb: ['Gut geprüft – aber drei Beispiele sind kein Beweis. Es könnte eine Zahl geben, bei der es nicht klappt.', '', 'Aussehen ist keine Begründung. Rechne mit den Termen.'],
+      weg: 'Emma hat recht. Begründung mit Termen: Die Differenz ist 9 – ohne x. Das gilt also für jedes x.' },
+    { id: 'e5', typ: 'term', modus: 'einfach', frage: 'Noah sagt: „Das Quadratbeet mit der Seite (x + 2) m ist <b>immer genau 4 m²</b> größer als das Rechteckbeet mit x m und (x + 3) m.“<br>Bilde die Differenz Quadrat − Rechteck und vereinfache.', l: 'x+4', loes: 'x + 4', weg: '(x + 2)(x + 2) − x · (x + 3) = x² + 4x + 4 − x² − 3x = x + 4',
+      fehler: [{ t: '4', m: 'Prüfe das Ausmultiplizieren: (x + 2)(x + 2) = x² + 4x + 4 und x · (x + 3) = x² + 3x.' }, { t: '7x+4', m: 'Minusklammer: − (x² + 3x) = − x² − 3x.' }] },
+    { id: 'e6', typ: 'wahl', frage: 'Hat Noah recht?',
+      opts: ['Ja, die Differenz ist immer 4.', 'Nein. Die Differenz ist x + 4 – sie hängt von x ab. Gegenbeispiel x = 1: Quadrat 9 m², Rechteck 4 m², Unterschied 5 m².', 'Nein, das Rechteck ist immer größer.'], r: 1,
+      fb: ['In der Differenz x + 4 steckt noch x. Setze x = 1 ein.', '', 'Setze x = 1 ein: Quadrat 3 · 3 = 9, Rechteck 1 · 4 = 4.'],
+      weg: 'Noah hat nicht recht. Die Differenz x + 4 ist nur für x = 0 genau 4 – aber ein Beet mit 0 m Seitenlänge gibt es nicht. Ein Gegenbeispiel (x = 1) reicht.' },
+    { id: 'e7', typ: 'term', modus: 'einfach', stern: 3, frage: '★★★ Drei Zahlen, die aufeinander folgen, z. B. 7, 8, 9. Die kleinste Zahl heißt n. Stelle einen Term für die Summe auf und vereinfache.', l: '3n+3', loes: '3n + 3', weg: 'n + (n + 1) + (n + 2) = 3n + 3' },
+    { id: 'e8', typ: 'wahl', stern: 3, frage: '★★★ Ist die Summe von drei aufeinanderfolgenden Zahlen immer durch 3 teilbar?',
+      opts: ['Ja: 3n + 3 = 3 · (n + 1). Das ist immer ein Vielfaches von 3.', 'Nein: 1 + 2 + 3 = 6, aber 2 + 3 + 4 = 9 – das ist nicht dasselbe.', 'Nur, wenn n gerade ist.'], r: 0,
+      fb: ['', '6 und 9 sind beide durch 3 teilbar. Gefragt ist die Teilbarkeit, nicht dasselbe Ergebnis.', 'Probiere n = 1 und n = 2 – beide klappen.'],
+      weg: '3n + 3 = 3 · (n + 1): Man kann 3 ausklammern. Deshalb ist die Summe immer durch 3 teilbar.' },
+    { id: 'e9', typ: 'wahl', stern: 3, frage: '★★★ Und bei <b>vier</b> aufeinanderfolgenden Zahlen – ist die Summe immer durch 4 teilbar?',
+      opts: ['Ja, genauso wie bei drei Zahlen.', 'Nein: n + (n + 1) + (n + 2) + (n + 3) = 4n + 6. Gegenbeispiel: 1 + 2 + 3 + 4 = 10, nicht durch 4 teilbar.', 'Das kann man nicht entscheiden.'], r: 1,
+      fb: ['Probiere: 1 + 2 + 3 + 4 = ?', '', 'Doch: Stelle einen Term auf oder suche ein Gegenbeispiel.'],
+      weg: '4n + 6: Die 6 ist nicht durch 4 teilbar. Ein Gegenbeispiel (10) zeigt: nicht immer.' }
+  ],
+  tipps: ['Stelle beide Flächenterme auf: Rechteck = Länge · Breite, Quadrat = Seite · Seite. Multipliziere jeweils aus (jeder mit jedem).',
+    'Differenz: (Quadrat-Term) − (Rechteck-Term). Setze den abgezogenen Term in Klammern – die Minusklammer dreht alle Vorzeichen um. Bleibt nur eine Zahl übrig? Dann gilt die Aussage für alle x.'] },
+
+{ id: 'E', icon: '🧩', titel: 'Gleichungen mit Produkten', stufe: 2, teil: 'Teil 2 · Gleichungen lösen',
+  story: 'Für die Bewässerung muss die Bauleitung ein paar knifflige Gleichungen lösen. Das Besondere: Klammern mal Klammern.',
+  merk: '<b>So gehst du vor:</b> 1. Klammern ausmultiplizieren (jeder mit jedem). 2. Steht auf beiden Seiten x²? Dann | − x² – es fällt weg. 3. Weiter wie immer: x auf eine Seite, Zahlen auf die andere. 4. Probe in der <b>Ausgangsgleichung</b>.',
+  auftrag: 'Löse im Heft mit Strich | und Probe. Tippe x ein. Lösungen dürfen negativ sein.',
+  aufgaben: [
+    { id: 'g1', typ: 'reihe', frage: 'Bringe die Zeilen in die richtige Reihenfolge. Tippe sie nacheinander an.',
+      teile: ['(x + 2)(x + 5) = x² + 4x + 16 &nbsp;| ausmultiplizieren', 'x² + 7x + 10 = x² + 4x + 16 &nbsp;| − x²', '7x + 10 = 4x + 16 &nbsp;| − 4x', '3x + 10 = 16 &nbsp;| − 10', '3x = 6 &nbsp;| : 3', 'x = 2'],
+      weg: 'Erst ausmultiplizieren, dann x² abziehen, dann wie gewohnt. Probe: 4 · 7 = 28 und 4 + 8 + 16 = 28 ✓' },
+    { id: 'g2', typ: 'zahl', frage: '(x − 3)(x + 4) = x² − 2x + 9', l: 7, weg: 'x² + x − 12 = x² − 2x + 9 | − x² → x − 12 = −2x + 9 | + 2x → 3x − 12 = 9 | + 12 → 3x = 21 | : 3 → x = 7 · Probe: 4 · 11 = 44 und 49 − 14 + 9 = 44 ✓' },
+    { id: 'g3', typ: 'zahl', frage: '(x + 6)(x − 1) = x² + 3x + 10', l: 8, weg: 'x² + 5x − 6 = x² + 3x + 10 | − x² → 5x − 6 = 3x + 10 | − 3x → 2x − 6 = 10 | + 6 → 2x = 16 | : 2 → x = 8 · Probe: 14 · 7 = 98 und 64 + 24 + 10 = 98 ✓' },
+    { id: 'g4', typ: 'zahl', frage: '(x + 3)(x + 2) = x² + 4x + 2', l: -4, weg: 'x² + 5x + 6 = x² + 4x + 2 | − x² → 5x + 6 = 4x + 2 | − 4x → x + 6 = 2 | − 6 → x = −4 · Probe: (−1) · (−2) = 2 und 16 − 16 + 2 = 2 ✓' },
+    { id: 'g5', typ: 'zahl', frage: 'x · (x + 4) = (x + 1)(x + 2) + 10', l: 12, weg: 'x² + 4x = x² + 3x + 2 + 10 | − x² → 4x = 3x + 12 | − 3x → x = 12 · Probe: 12 · 16 = 192 und 13 · 14 + 10 = 192 ✓' },
+    { id: 'g6', typ: 'zahl', frage: '(x − 4)(x − 2) = x² − 5x + 2', l: 6, weg: 'x² − 6x + 8 = x² − 5x + 2 | − x² → −6x + 8 = −5x + 2 | + 6x → 8 = x + 2 | − 2 → x = 6 · Probe: 2 · 4 = 8 und 36 − 30 + 2 = 8 ✓',
+      fehler: [{ v: -6, m: 'Prüfe die Vorzeichen: (−4) · (−2) = +8 und (−4) · x + (−2) · x = −6x.' }] },
+    { id: 'g7', typ: 'zahl', stern: 3, frage: '★★★ (2x + 1)(x + 3) = 2x² + 4x + 18', l: 5, weg: '2x² + 7x + 3 = 2x² + 4x + 18 | − 2x² → 7x + 3 = 4x + 18 | − 4x → 3x + 3 = 18 | − 3 → 3x = 15 | : 3 → x = 5 · Probe: 11 · 8 = 88 und 50 + 20 + 18 = 88 ✓' },
+    { id: 'g8', typ: 'wahl', frage: 'Fehler-Detektiv: Jonas rechnet<br><span class="rechnung">(x + 4)(x − 3) = x² + 2x<br>x² − 12 = x² + 2x &nbsp;| − x²<br>−12 = 2x &nbsp;| : 2<br>x = −6</span><br>Wo steckt der Fehler?',
+      opts: ['beim Ausmultiplizieren (Zeile 1 → 2)', 'beim Abziehen von x² (Zeile 2 → 3)', 'beim Teilen durch 2 (Zeile 3 → 4)'], r: 0,
+      fb: ['', 'x² − x² = 0 – das ist richtig. Schau weiter oben.', '−12 : 2 = −6 – das ist richtig. Schau weiter oben.'],
+      weg: 'Jeder mit jedem: (x + 4)(x − 3) = x² − 3x + 4x − 12 = x² + x − 12. Jonas hat nur „vorne mal vorne“ und „hinten mal hinten“ gerechnet.' },
+    { id: 'g9', typ: 'zahl', frage: 'Rechne Jonas’ Gleichung richtig. x = ?', l: -12, weg: 'x² + x − 12 = x² + 2x | − x² → x − 12 = 2x | − x → −12 = x · Probe: (−8) · (−15) = 120 und 144 − 24 = 120 ✓',
+      fehler: [{ v: -6, m: 'Das ist Jonas’ falsches Ergebnis. Multipliziere zuerst richtig aus: 4 Produkte.' }] },
+    { id: 'g10', typ: 'zahl', frage: 'Fehler-Detektiv: Mara rechnet <span class="mathe">3(x − 2) = x + 8 → 3x − 2 = x + 8 → 2x = 10 → x = 5</span>. Mach die Probe, finde den Fehler und rechne richtig. x = ?', l: 7,
+      weg: 'Probe mit 5: 3 · 3 = 9, aber 5 + 8 = 13 ✗. Fehler: 3 · (−2) = −6. Richtig: 3x − 6 = x + 8 | − x → 2x − 6 = 8 | + 6 → 2x = 14 | : 2 → x = 7',
+      fehler: [{ v: 5, m: 'Mach die Probe: 3 · (5 − 2) = 9, aber 5 + 8 = 13. Die 3 muss mit beiden Gliedern in der Klammer multipliziert werden.' }] }
+  ],
+  tipps: ['Multipliziere zuerst die Klammern aus – jeder mit jedem (vier Produkte). Danach steht auf beiden Seiten x².',
+    'Ziehe x² auf beiden Seiten ab. Übrig bleibt eine Gleichung ohne x² – die löst du wie gewohnt. Probe: dein x in die Ausgangsgleichung einsetzen, links und rechts ausrechnen.'] },
+
+{ id: 'F', icon: '📐', titel: 'Formel-Werkstatt: Formeln umstellen', stufe: 2, teil: 'Teil 2 · Formeln',
+  story: 'Für die Beete braucht die Bauleitung Formeln – aber immer nach einer anderen Größe aufgelöst.',
+  merk: 'Eine Formel stellst du um wie eine Gleichung. Die anderen Buchstaben behandelst du wie Zahlen. Frage: Was passiert mit dem gesuchten Buchstaben? Mache es mit der <b>Gegenoperation</b> rückgängig: + ↔ −, · ↔ :.<br><b>Erst mit Zahlen:</b> 22 = 3 · 4 + 2 · b → 22 − 12 = 2b → b = 10 : 2 = 5.',
+  auftrag: 'Beim Umstell-Pfad wählst du den nächsten Schritt. Bei den Eingaben schreibst du z. B. <b>x = (y − 4) : 3</b>. Achte auf Groß- und Kleinschreibung (A ist nicht a).',
+  aufgaben: [
+    { id: 'f1', typ: 'pfad', frage: 'Umstell-Pfad: Ein rechteckiges Beet bekommt einen Zaun rundherum und einen Trennzaun in der Mitte. Zaunlänge: <b>L = 3a + 2b</b>. Stelle nach <b>b</b> um.', start: 'n0',
+      knoten: {
+        n0: { t: 'L = 3a + 2b', opts: [{ l: '| − 3a', n: 'n1' }, { l: '| : 3a', fb: '3a ist hier ein Summand, kein Faktor von b. Was mit + verbunden ist, nimmst du mit − weg.' }, { l: '| : 2', n: 'n2' }, { l: '| − 2b', fb: 'Dann wäre b ganz verschwunden. Du willst b doch allein haben!' }] },
+        n1: { t: 'L − 3a = 2b', opts: [{ l: '| − 2', fb: '2b heißt 2 · b. Die Gegenoperation von · 2 ist : 2.' }, { l: '| : 2', n: 'n3' }, { l: '| : b', fb: 'Du willst b behalten. Teile durch die Zahl vor b.' }] },
+        n3: { t: '(L − 3a) : 2 = b', opts: [{ l: 'Seiten tauschen', n: 'e1' }] },
+        e1: { t: 'b = (L − 3a) : 2', ende: true },
+        n2: { t: 'L : 2 = 1,5a + b', opts: [{ l: '| : 1,5a', fb: '1,5a ist ein Summand. Die Gegenoperation von + 1,5a ist − 1,5a.' }, { l: '| − 1,5a', n: 'n4' }] },
+        n4: { t: 'L : 2 − 1,5a = b', opts: [{ l: 'Seiten tauschen', n: 'e2' }] },
+        e2: { t: 'b = L : 2 − 1,5a', ende: true }
+      },
+      weg: 'Zwei Wege sind richtig: b = (L − 3a) : 2 oder b = L : 2 − 1,5a. Probe mit a = 4 und b = 5: L = 12 + 10 = 22 → (22 − 12) : 2 = 5 ✓' },
+    { id: 'f2', typ: 'pfad', frage: 'Umstell-Pfad: Ein Dreieck hat den Flächeninhalt <b>A = (g · h) : 2</b>. Stelle nach <b>h</b> um.', start: 'n0',
+      knoten: {
+        n0: { t: 'A = (g · h) : 2', opts: [{ l: '| − 2', fb: 'Hier wird nicht 2 abgezogen, sondern durch 2 geteilt. Gegenoperation: · 2.' }, { l: '| · 2', n: 'n1' }, { l: '| : 2', fb: 'Dann wird es noch kleiner. Geteilt durch 2 machst du mit · 2 rückgängig.' }] },
+        n1: { t: '2A = g · h', opts: [{ l: '| : g', n: 'n2' }, { l: '| − g', fb: 'g ist ein Faktor (g · h). Die Gegenoperation von · g ist : g.' }, { l: '| : h', fb: 'Du willst h behalten. Teile durch g.' }] },
+        n2: { t: '2A : g = h', opts: [{ l: 'Seiten tauschen', n: 'e' }] },
+        e: { t: 'h = 2A : g', ende: true }
+      },
+      weg: 'A = (g · h) : 2 | · 2 → 2A = g · h | : g → h = 2A : g. Probe: g = 6, h = 4 → A = 12 → 2 · 12 : 6 = 4 ✓' },
+    { id: 'f3', typ: 'formel', ziel: 'c', frage: 'Ein Dreieck hat den Umfang u = a + b + c. Stelle nach <b>c</b> um.', probe: function (r) { var a = r(), b = r(), c = r(); return { a: a, b: b, c: c, u: a + b + c }; }, loes: 'c = u − a − b', weg: 'u = a + b + c | − a | − b → c = u − a − b',
+      fehler: [{ t: 'u+a+b', m: 'a und b werden addiert – die Gegenoperation ist minus: c = u − a − b.' }] },
+    { id: 'f4', typ: 'formel', ziel: 'a', frage: 'Ein Quadrat hat den Umfang u = 4a. Stelle nach <b>a</b> um.', probe: function (r) { var a = r(); return { a: a, u: 4 * a }; }, loes: 'a = u : 4', weg: 'u = 4a | : 4 → a = u : 4',
+      fehler: [{ t: 'u-4', m: '4a heißt 4 · a. Die Gegenoperation von · 4 ist : 4.' }, { t: '4*u', m: 'Umgekehrt: a = u : 4.' }] },
+    { id: 'f5', typ: 'formel', ziel: 'a', frage: 'Den Umfang eines Rechtecks kann man auch so schreiben: u = 2 · (a + b). Stelle nach <b>a</b> um.', probe: function (r) { var a = r(), b = r(); return { a: a, b: b, u: 2 * (a + b) }; }, loes: 'a = u : 2 − b', weg: 'u = 2 · (a + b) | : 2 → u : 2 = a + b | − b → a = u : 2 − b (gleichwertig: a = (u − 2b) : 2)',
+      fehler: [{ t: '(u-b)/2', m: 'Erst durch 2 teilen, dann b abziehen: a = u : 2 − b. Oder: (u − 2b) : 2.' }, { t: 'u/2+b', m: 'b wird addiert – die Gegenoperation ist minus.' }] },
+    { id: 'f6', typ: 'formel', ziel: 'x', frage: 'Die Kosten beim Gartenclub (Station G): K = 40 + 3x. Stelle nach <b>x</b> um.', probe: function (r) { var x = r(); return { x: x, K: 40 + 3 * x }; }, loes: 'x = (K − 40) : 3', weg: 'K = 40 + 3x | − 40 → K − 40 = 3x | : 3 → x = (K − 40) : 3',
+      fehler: [{ t: 'K-40/3', m: 'Punkt vor Strich! Ohne Klammer wird nur die 40 geteilt. Schreibe x = (K − 40) : 3.' }, { t: 'K/3-40', m: 'Reihenfolge: Erst die 40 abziehen, dann durch 3 teilen.' }] },
+    { id: 'f7', typ: 'formel', ziel: 'c', stern: 3, frage: '★★★ Ein Quader hat das Volumen V = a · b · c. Stelle nach <b>c</b> um.', probe: function (r) { var a = r(), b = r(), c = r(); return { a: a, b: b, c: c, V: a * b * c }; }, loes: 'c = V : (a · b)', weg: 'V = a · b · c | : (a · b) → c = V : (a · b) (oder V : a : b)',
+      fehler: [{ t: 'V/a*b', m: 'V : a · b bedeutet (V : a) · b. Setze Klammern: c = V : (a · b).' }] }
+  ],
+  tipps: ['Kreise den gesuchten Buchstaben ein. Was hängt an ihm dran (+, −, ·, :)? Das nimmst du nacheinander mit der Gegenoperation weg – zuerst, was am weitesten außen steht.',
+    'Mach die Probe mit Zahlen: Setze für die anderen Buchstaben Zahlen ein und prüfe, ob deine umgestellte Formel stimmt. Denk an Klammern: (u − 2a) : 2 ist etwas anderes als u − 2a : 2.'] },
+
+{ id: 'G', icon: '🚜', titel: 'Rasenmäher-Verleih: Sachaufgabe in sechs Schritten', stufe: 2, teil: 'Teil 2 · Sachaufgabe · Taschenrechner erlaubt',
+  story: 'Die Schulgarten-AG muss regelmäßig den Rasen mähen. Sie kann einen Rasenmäher leihen:<br>🏪 <b>Baumarkt:</b> 7,50 € pro Tag<br>🌻 <b>Gartenclub:</b> 40 € Jahresbeitrag und zusätzlich 3 € pro Tag',
+  merk: '<b>Sechs-Schritte-Verfahren:</b> 1. Variable festlegen · 2. Terme aufstellen · 3. Gleichung aufstellen (Was ist gleich?) · 4. Gleichung lösen · 5. Lösung überprüfen und deuten · 6. Antwortsatz',
+  auftrag: 'Schreibe alle sechs Schritte ins Heft. Die Seite prüft deine Zwischenergebnisse.',
+  werkzeug: 'tarif',
+  aufgaben: [
+    { id: 'h1', typ: 'zahl', frage: 'Was kosten 6 Tage beim <b>Baumarkt</b> (in €)?', l: 45, weg: '6 · 7,50 € = 45 €' },
+    { id: 'h2', typ: 'zahl', frage: 'Was kosten 6 Tage beim <b>Gartenclub</b> (in €)?', l: 58, weg: '40 € + 6 · 3 € = 40 € + 18 € = 58 €', fehler: [{ v: 18, m: 'Der Jahresbeitrag von 40 € kommt noch dazu.' }, { v: 258, m: '40 + 6 · 3: Punkt vor Strich!' }] },
+    { id: 'h3', typ: 'wahl', frage: 'Schritt 1 · Variable festlegen: Was ist x?', opts: ['x = Anzahl der Tage', 'x = Kosten in €', 'x = 7,50 €'], r: 0,
+      fb: ['', 'Die Kosten wollen wir mit dem Term ausrechnen. Was ist die Größe, die sich ändert und die wir suchen?', 'x ist eine Unbekannte, kein fester Preis.'], weg: 'x = Anzahl der Tage, an denen der Rasenmäher geliehen wird.' },
+    { id: 'h4', typ: 'term', modus: 'frei', frage: 'Schritt 2 · Term für die Kosten beim <b>Baumarkt</b>:', l: '7.5x', loes: '7,5x', weg: '7,50 € pro Tag → 7,5x' },
+    { id: 'h5', typ: 'term', modus: 'frei', frage: 'Schritt 2 · Term für die Kosten beim <b>Gartenclub</b>:', l: '40+3x', loes: '40 + 3x', weg: '40 € einmal, 3 € pro Tag → 40 + 3x',
+      fehler: [{ t: '43x', m: 'Die 40 € zahlt man nur einmal, die 3 € pro Tag: 40 + 3x.' }, { t: '40x+3', m: 'Vertauscht: 3 € pro Tag → 3x, die 40 € nur einmal.' }] },
+    { id: 'h6', typ: 'wahl', frage: 'Schritt 3 · Gleichung: Wann kosten beide gleich viel?', opts: ['7,5x = 40 + 3x', '7,5 + x = 40 + 3x', '7,5x + 40 = 3x'], r: 0,
+      fb: ['', '7,50 € pro Tag heißt 7,5 · x, nicht 7,5 + x.', 'Die 40 € gehören zum Gartenclub.'], weg: 'Kosten Baumarkt = Kosten Gartenclub: 7,5x = 40 + 3x' },
+    { id: 'h7', typ: 'zahl', tol: 0.015, frage: 'Schritt 4 · Löse die Gleichung (runde auf zwei Nachkommastellen). x ≈', l: 80 / 9, weg: '7,5x = 40 + 3x | − 3x → 4,5x = 40 | : 4,5 → x ≈ 8,89' },
+    { id: 'h8', typ: 'zahl', frage: 'Schritt 5 · Deuten: Was kostet der <b>Gartenclub</b> bei 9 Tagen (in €)?', l: 67, weg: '40 € + 9 · 3 € = 67 €' },
+    { id: 'h9', typ: 'zahl', frage: '… und der <b>Baumarkt</b> bei 9 Tagen (in €)?', l: 67.5, weg: '9 · 7,50 € = 67,50 € – der Gartenclub ist also ab 9 Tagen günstiger. Bei 8 Tagen: Baumarkt 60 €, Gartenclub 64 €.' },
+    { id: 'h10', typ: 'wahl', frage: 'Schritt 6 · Welcher Antwortsatz ist richtig?',
+      opts: ['Ab 8,89 Tagen ist der Gartenclub günstiger.', 'Ab 9 Tagen im Jahr ist der Gartenclub günstiger. Bis 8 Tage ist der Baumarkt günstiger.', 'Bei 8 Tagen ist der Gartenclub günstiger.'], r: 1,
+      fb: ['Man leiht den Mäher nur für ganze Tage. Was gilt bei 8 und bei 9 Tagen?', '', 'Prüfe: 8 Tage kosten beim Baumarkt 60 €, beim Gartenclub 64 €.'],
+      weg: 'Die Lösung 8,89 ist keine ganze Zahl. Deshalb prüfst du die Nachbarn 8 und 9 und antwortest mit ganzen Tagen.' },
+    { id: 'h11', typ: 'zahl', frage: 'Die AG mäht von April bis September (26 Wochen) <b>jede zweite Woche</b> an einem Tag. Wie viele Tage sind das?', l: 13, weg: '26 : 2 = 13 Tage' },
+    { id: 'h12', typ: 'wahl', frage: 'Welches Angebot empfiehlst du der AG? Begründe.',
+      opts: ['Den Gartenclub: 40 € + 13 · 3 € = 79 € statt 13 · 7,50 € = 97,50 €.', 'Den Baumarkt, weil 7,50 € pro Tag billiger klingt als 40 €.'], r: 0,
+      fb: ['', 'Rechne beide Angebote für 13 Tage aus.'], weg: 'Gartenclub: 79 €, Baumarkt: 97,50 €. Die AG spart 18,50 €.' }
+  ],
+  tipps: ['Kosten = einmaliger Betrag + Preis pro Tag · Anzahl der Tage. Beim Baumarkt gibt es keinen einmaligen Betrag.',
+    'Gleichung: Baumarkt-Term = Gartenclub-Term. Wenn x keine ganze Zahl ist, prüfst du die ganzen Zahlen davor und danach (hier 8 und 9). Schiebe den Regler im Diagramm!'] },
+
+{ id: 'H', icon: '🧱', titel: 'Pflaster-Designer: Muster und Terme', stufe: 3, teil: 'Teil 2 · Tieftauchen: Muster, Gleichung, Begründen',
+  story: 'Zwischen den Beeten wird gepflastert: n quadratische Beete (hell) liegen in einer Reihe. Rundherum und dazwischen liegen graue Pflastersteine.',
+  merk: '<b>Muster → Term:</b> Tabelle anlegen und schauen, um wie viel die Anzahl pro Schritt wächst. Wächst sie immer um 5, steht im Term 5n. <b>Terme vergleichen:</b> vereinfachen – gleiches Ergebnis heißt gleichwertig. <b>Erklären:</b> Zeige an der Zeichnung, welcher Teil des Terms welche Steine zählt.',
+  auftrag: 'Nutze den Regler und die Blick-Knöpfe. Rechne im Heft und tippe deine Ergebnisse ein.',
+  werkzeug: 'muster',
+  aufgaben: [
+    { id: 'm1', typ: 'zahl', frage: 'Wie viele graue Steine braucht man für n = 1?', l: 8, weg: '3 · 3 = 9 Felder, davon 1 Beet → 8 graue Steine' },
+    { id: 'm2', typ: 'zahl', frage: '… für n = 2?', l: 13, weg: '3 · 5 = 15 Felder, davon 2 Beete → 13' },
+    { id: 'm3', typ: 'zahl', frage: '… für n = 3?', l: 18, weg: '3 · 7 = 21 Felder, davon 3 Beete → 18' },
+    { id: 'm4', typ: 'zahl', frage: '… für n = 4? Erst überlegen, dann mit dem Regler prüfen.', l: 23, weg: 'Pro Beet kommen 5 Steine dazu: 18 + 5 = 23' },
+    { id: 'm5', typ: 'term', modus: 'frei', frage: 'Stelle einen Term für die Anzahl der grauen Steine bei <b>n</b> Beeten auf.', l: '5n+3', loes: '5n + 3', weg: 'Die Anzahl wächst pro Beet um 5 → 5n. Bei n = 1: 5 + 3 = 8 ✓ → 5n + 3',
+      fehler: [{ t: '8n', m: 'Bei n = 2 wären das 16 – gezählt sind aber 13. Die Steine zwischen zwei Beeten gehören zu beiden.' }, { t: '5n', m: 'Fast! Prüfe mit n = 1: Es sind 8 Steine, nicht 5.' }] },
+    { id: 'm6', typ: 'mehr', frage: 'Sechs Kinder haben Terme aufgestellt. Welche sind richtig? Vereinfache im Heft und tippe alle richtigen an.',
+      opts: ['Nora: 3 · (2n + 1) − n', 'Finn: 5n + 3', 'Aylin: 8 + 5 · (n − 1)', 'Ole: 8n', 'Paul: 5 · (n + 1) − 2', 'Lea: 4n + 4'], r: [0, 1, 2, 4],
+      weg: 'Nora: 6n + 3 − n = 5n + 3 ✓ · Finn ✓ · Aylin: 8 + 5n − 5 = 5n + 3 ✓ · Ole: 8n ✗ (n = 2: 16 statt 13) · Paul: 5n + 5 − 2 = 5n + 3 ✓ · Lea: 4n + 4 ✗ (stimmt nur für n = 1, bei n = 2: 12 statt 13)' },
+    { id: 'm7', typ: 'wahl', frage: 'Wie ist Nora auf ihren Term 3 · (2n + 1) − n gekommen? (Knopf „Noras Blick“)',
+      opts: ['Sie zählt alle Felder des großen Rechtecks: 3 Reihen mit je 2n + 1 Feldern. Davon zieht sie die n hellen Beete ab.', 'Sie rechnet für jedes Beet 3 Steine und zieht n ab.', 'Sie hat geraten und mit n = 1 geprüft.'], r: 0,
+      fb: ['', 'Schau dir „Noras Blick“ an: Was ist 2n + 1?', 'Dann wäre es kein Term für alle n. Schau dir „Noras Blick“ an.'],
+      weg: 'Großes Rechteck: 3 Reihen · (2n + 1) Spalten. Die n Beete sind keine Steine → − n.' },
+    { id: 'm8', typ: 'wahl', frage: 'Wie ist Aylin auf 8 + 5 · (n − 1) gekommen? (Knopf „Aylins Blick“)',
+      opts: ['Das erste Beet hat 8 Steine rundherum. Jedes weitere Beet braucht 5 neue Steine.', 'Sie zählt 8 Steine pro Beet.', 'Es gibt 5 Beete und 8 Reihen.'], r: 0,
+      fb: ['', 'Dann wäre es 8 · n. Schau dir „Aylins Blick“ an.', 'Schau dir „Aylins Blick“ an.'],
+      weg: 'Erstes Beet: 8 Steine. Für jedes der übrigen (n − 1) Beete kommen 5 Steine dazu: oben 2, unten 2, rechts 1.' },
+    { id: 'm9', typ: 'zahl', frage: 'Für eine Beetreihe wurden 78 graue Steine verlegt. Wie viele Beete hat sie? Löse mit einer Gleichung.', l: 15, weg: '5n + 3 = 78 | − 3 → 5n = 75 | : 5 → n = 15 · Probe: 5 · 15 + 3 = 78 ✓' },
+    { id: 'm10', typ: 'wahl', frage: 'Kann eine Beetreihe genau 50 graue Steine haben? Begründe.',
+      opts: ['Ja, mit 9 Beeten.', 'Nein: 5n + 3 = 50 ergibt n = 9,4. Es gibt kein 9,4. Beet.', 'Nein, weil 50 eine gerade Zahl ist.'], r: 1,
+      fb: ['Probe: 5 · 9 + 3 = 48, nicht 50.', '', '48 ist auch gerade – und 48 Steine gehen (n = 9). Gerade oder ungerade ist hier nicht der Grund.'],
+      weg: '5n + 3 = 50 | − 3 → 5n = 47 | : 5 → n = 9,4. Die Anzahl der Beete muss eine natürliche Zahl sein. Also: nein.' },
+    { id: 'm11', typ: 'wahl', stern: 3, frage: '★★★ Auf welche Ziffern endet die Anzahl der grauen Steine immer?',
+      opts: ['auf 3 oder 8 – denn 5n endet auf 0 oder 5, und dann kommt 3 dazu', 'nur auf 3', 'auf eine gerade Ziffer'], r: 0,
+      fb: ['', 'Schau in deine Tabelle: 8, 13, 18, 23, …', 'Schau in deine Tabelle: 8, 13, 18, 23, …'], weg: '5n endet auf 0 oder 5. Plus 3 → Endziffer 3 oder 8. Deshalb sind 50 oder 100 nicht möglich.' }
+  ],
+  tipps: ['Zähle in der Zeichnung und lege eine Tabelle an: n = 1, 2, 3, 4. Um wie viel wächst die Anzahl pro Beet?',
+    'Wächst die Anzahl immer um 5, steht im Term 5n. Prüfe dann mit n = 1, was noch dazukommt. Zum Vergleichen der Kinder-Terme: ausmultiplizieren und zusammenfassen.'] },
+
+{ id: 'X', icon: '🎫', titel: 'Abschluss: Exit-Ticket und Checkliste', stufe: 0, teil: 'Die letzten 10 Minuten',
+  story: 'Zum Schluss zeigst du, was du heute geschafft hast. Danach schätzt du dich ehrlich ein – das hilft dir beim Lernen für Mittwoch.',
+  auftrag: 'Löse die vier Aufgaben ohne Hilfe. Dann färbe deine Checkliste: 🟢 kann ich · 🟡 noch unsicher · 🔴 muss ich üben.',
+  checkliste: true,
+  aufgaben: [
+    { id: 'x1', typ: 'term', modus: 'einfach', frage: 'Multipliziere aus: (x + 1) · (x + 6)', l: 'x^2+7x+6', loes: 'x² + 7x + 6', weg: 'x² + 6x + x + 6 = x² + 7x + 6', fehler: [{ t: 'x^2+6', m: 'Jeder mit jedem: vier Produkte.' }] },
+    { id: 'x2', typ: 'zahl', frage: 'Löse: (x + 1)(x + 6) = x² + 5x + 10', l: 2, weg: 'x² + 7x + 6 = x² + 5x + 10 | − x² → 7x + 6 = 5x + 10 | − 5x → 2x = 4 | : 2 → x = 2 · Probe: 3 · 8 = 24 und 4 + 10 + 10 = 24 ✓' },
+    { id: 'x3', typ: 'formel', ziel: 'a', frage: 'Ein gleichschenkliges Dreieck hat den Umfang u = 2a + b. Stelle nach <b>a</b> um.', probe: function (r) { var a = r(), b = r(); return { a: a, b: b, u: 2 * a + b }; }, loes: 'a = (u − b) : 2', weg: 'u = 2a + b | − b → u − b = 2a | : 2 → a = (u − b) : 2',
+      fehler: [{ t: 'u-b/2', m: 'Klammer nicht vergessen: a = (u − b) : 2.' }] },
+    { id: 'x4', typ: 'zahl', frage: 'Ein Muster hat den Term 4n + 2. Bei welchem n braucht man 50 Steine?', l: 12, weg: '4n + 2 = 50 | − 2 → 4n = 48 | : 4 → n = 12' }
+  ],
+  tipps: ['Exit-Ticket: Nutze dieselben Strategien wie in den Stationen C, E, F und H.', 'Wenn eine Aufgabe nicht klappt: Geh zurück zur passenden Station (C = ausmultiplizieren, E = Gleichungen, F = Formeln, H = Muster).'] }
+];
+
+var CHECKLISTE = [
+  ['Ich rechne sicher mit negativen Zahlen (Punkt vor Strich, Potenzen).', 'A'],
+  ['Ich berechne Umfang und Flächeninhalt von Rechtecken – auch rückwärts.', 'A'],
+  ['Ich ordne Brüche, Dezimalzahlen und Prozentangaben.', 'A'],
+  ['Ich löse Dreisatz-Aufgaben.', 'A'],
+  ['Ich vereinfache Terme und erkenne gleichwertige Terme.', 'B'],
+  ['Ich stelle Terme für Umfang und Flächeninhalt auf und multipliziere aus (jeder mit jedem).', 'C'],
+  ['Ich löse Gleichungen – auch mit Klammern und x² – und mache die Probe.', 'E'],
+  ['Ich finde Fehler in fremden Rechnungen und erkläre sie.', 'E'],
+  ['Ich stelle Formeln nach einer Größe um.', 'F'],
+  ['Ich löse Sachaufgaben mit dem Sechs-Schritte-Verfahren und deute die Lösung.', 'G'],
+  ['Ich stelle Terme zu Mustern auf und erkläre sie an der Zeichnung.', 'H'],
+  ['Ich begründe mit Termen, ob eine Aussage immer stimmt.', 'D']
+];
+</script>
+<script>
+/* =====================================================================
+   OBERFLÄCHE · Stationen bauen, Eingaben prüfen, Stand speichern, Werkzeuge
+   ===================================================================== */
+(function () {
+  var SPEICHER = 'mathe8e-schulgarten-ka2-v1', S = {};
+  try { S = JSON.parse(localStorage.getItem(SPEICHER) || '{}') || {}; } catch (e) { S = {}; }
+  if (!S.i) S.i = {}; if (!S.ck) S.ck = {};
+  function sp() { try { localStorage.setItem(SPEICHER, JSON.stringify(S)); } catch (e) { } }
+  var LK = /[?&]lehrkraft/.test(location.search);
+  if (LK) document.body.classList.add('lk');
+  var FARBE = { 0: 'var(--s0)', 1: 'var(--s1)', 2: 'var(--s2)', 3: 'var(--s3)' };
+  var STERNE = { 0: '', 1: '★ Basis', 2: '★★ Standard', 3: '★★★ Profi' };
+  function el(h) { var d = document.createElement('div'); d.innerHTML = h.trim(); return d.firstChild; }
+  function zt(z) { var r = Math.round(z * 100) / 100; return String(r).replace('-', '−').replace('.', ','); }
+  function hoch(s) { return String(s).replace(/\^2/g, '²').replace(/\^3/g, '³').replace(/\*/g, '·').replace(/-/g, '−'); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var GENERISCH = '❌ Noch nicht. Rechne im Heft noch einmal nach – oder hol dir unten einen 💡 Tipp.';
+
+  /* ---------- Rückmeldung ---------- */
+  function melde(it, art, text) {
+    var rm = it.querySelector('.rm');
+    rm.className = 'rm ' + (art === 'ok' ? 'gut' : art === 'halb' ? 'mittel' : art === 'nein' ? 'schlecht' : '');
+    rm.innerHTML = text || '';
+  }
+  function merke(key, wert, ok, box) {
+    S.i[key] = { v: wert, ok: ok }; sp();
+    if (ok) box.classList.add('zeig');
+    stand();
+  }
+
+  /* ---------- Aufgabentypen ---------- */
+  function feldZeile(platzhalter, lang) {
+    return '<div class="zeile"><input type="text" class="' + (lang ? 'lang' : '') + '" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="' + platzhalter + '" aria-label="Deine Eingabe"><button type="button" class="knopf">prüfen</button></div>';
+  }
+  function verbinde(box, pruef, key) {
+    var inp = box.querySelector('input'), kn = box.querySelector('.zeile button');
+    kn.addEventListener('click', pruef);
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); pruef(); } });
+    if (S.i[key] && S.i[key].v != null) { inp.value = S.i[key].v; pruef(true); }
+    return inp;
+  }
+  function itemZahl(st, a, key, box) {
+    box.insertAdjacentHTML('beforeend', feldZeile('Ergebnis'));
+    var inp;
+    function pruef(still) {
+      var v = inp.value.trim(); inp.classList.remove('richtig', 'falsch', 'halb');
+      if (!v) { melde(box, '', ''); return; }
+      var z = TERM.zahl(v), tol = a.tol || 1e-6;
+      if (isNaN(z)) { melde(box, 'nein', '☝️ Bitte eine Zahl eintippen, z. B. 7 oder −2,5.'); return; }
+      var ok = Math.abs(z - a.l) <= tol, text;
+      if (ok) text = '✅ Richtig!';
+      else {
+        var f = (a.fehler || []).filter(function (x) { return Math.abs(x.v - z) < 1e-6; })[0];
+        if (f) text = '❌ ' + f.m;
+        else if (a.l !== 0 && Math.abs(z + a.l) <= tol) text = '❌ Fast – prüfe das Vorzeichen.';
+        else text = GENERISCH;
+      }
+      inp.classList.add(ok ? 'richtig' : 'falsch'); melde(box, ok ? 'ok' : 'nein', text);
+      merke(key, v, ok, box);
+    }
+    inp = verbinde(box, pruef, key);
+  }
+  function itemTerm(st, a, key, box) {
+    box.insertAdjacentHTML('beforeend', feldZeile('Term, z. B. ' + (a.l.indexOf('n') >= 0 ? '4n + 1' : 'x^2 + 3x'), true));
+    var inp, soll = TERM.polynom(a.l);
+    function pruef() {
+      var v = inp.value.trim(); inp.classList.remove('richtig', 'falsch', 'halb');
+      if (!v) { melde(box, '', ''); return; }
+      if (/=/.test(v)) { melde(box, 'nein', '☝️ Hier ist ein Term gefragt – ohne Gleichheitszeichen.'); return; }
+      var p;
+      try { p = TERM.polynom(v); } catch (e) { melde(box, 'nein', '☝️ Das kann ich nicht lesen. Beispiel: 3x^2 + 2x − 5 (x² geht auch).'); return; }
+      var ok = false, text;
+      var sollV = TERM.variablen(TERM.parse(a.l)), istV = TERM.variablen(TERM.parse(v)), fremd = Object.keys(istV).filter(function (q) { return !sollV[q]; });
+      if (fremd.length && Object.keys(sollV).length) { inp.classList.add('falsch'); melde(box, 'nein', '☝️ In dieser Aufgabe kommt <b>' + fremd[0] + '</b> nicht vor. ' + (Object.keys(sollV).length > 1 ? 'Die Variablen heißen ' : 'Die Variable heißt ') + Object.keys(sollV).join(' und ') + '.'); merke(key, v, false, box); return; }
+      if (TERM.gleichPoly(p, soll)) {
+        if (a.modus === 'einfach' && !TERM.vereinfacht(v, p)) {
+          inp.classList.add('halb'); melde(box, 'halb', '🟡 Richtig gerechnet, aber noch nicht fertig: Multipliziere aus und fasse zusammen, bis jede Sorte nur einmal vorkommt.');
+          merke(key, v, false, box); return;
+        }
+        ok = true; text = '✅ Richtig!';
+      } else {
+        var f = (a.fehler || []).filter(function (x) { try { return TERM.gleichPoly(TERM.polynom(x.t), p); } catch (e) { return false; } })[0];
+        if (f) text = '❌ ' + f.m;
+        else {
+          var vars = Object.keys(TERM.variablen(TERM.parse(a.l)));
+          if (vars.length === 1) {
+            try {
+              var env = {}; env[vars[0]] = 2;
+              var w1 = TERM.wert(TERM.parse(v), env), w2 = TERM.wert(TERM.parse(a.l), env);
+              text = '❌ Nicht gleichwertig. Probe mit ' + vars[0] + ' = 2: Dein Term ergibt ' + zt(w1) + ', richtig wäre ' + zt(w2) + '.';
+            } catch (e) { text = GENERISCH; }
+          } else text = GENERISCH;
+        }
+      }
+      inp.classList.add(ok ? 'richtig' : 'falsch'); melde(box, ok ? 'ok' : 'nein', text); merke(key, v, ok, box);
+    }
+    inp = verbinde(box, pruef, key);
+  }
+  function itemFormel(st, a, key, box) {
+    box.insertAdjacentHTML('beforeend', feldZeile(a.ziel + ' = …', true));
+    var inp;
+    function pruef() {
+      var v = inp.value.trim(); inp.classList.remove('richtig', 'falsch', 'halb');
+      if (!v) { melde(box, '', ''); return; }
+      var r = TERM.formel(v, a);
+      inp.classList.add(r.ok ? 'richtig' : 'falsch');
+      melde(box, r.ok ? 'ok' : 'nein', r.ok ? '✅ Richtig umgestellt!' : r.m);
+      merke(key, v, r.ok, box);
+    }
+    inp = verbinde(box, pruef, key);
+  }
+  function itemWahl(st, a, key, box) {
+    var w = el('<div class="wahl"></div>'); box.appendChild(w);
+    a.opts.forEach(function (o, k) {
+      var b = el('<button type="button">' + o + '</button>'); w.appendChild(b);
+      b.addEventListener('click', function () { waehle(k); });
+    });
+    function waehle(k) {
+      [].forEach.call(w.children, function (c) { c.classList.remove('richtig', 'falsch'); });
+      var ok = k === a.r; w.children[k].classList.add(ok ? 'richtig' : 'falsch');
+      var fb = (a.fb && a.fb[k]) ? a.fb[k] : '';
+      melde(box, ok ? 'ok' : 'nein', ok ? '✅ Richtig!' : '❌ ' + (fb || 'Noch nicht. Lies alle Antworten noch einmal genau.'));
+      merke(key, k, ok, box);
+    }
+    if (S.i[key] && S.i[key].v != null && w.children[S.i[key].v]) waehle(S.i[key].v);
+  }
+  function itemMehr(st, a, key, box) {
+    var w = el('<div class="karten"></div>'); box.appendChild(w);
+    var an = (S.i[key] && S.i[key].v) ? S.i[key].v.slice() : [];
+    a.opts.forEach(function (o, k) {
+      var b = el('<button type="button" aria-pressed="false">' + o + '</button>'); w.appendChild(b);
+      b.addEventListener('click', function () {
+        var i = an.indexOf(k); if (i >= 0) an.splice(i, 1); else an.push(k);
+        zeichne(false); melde(box, '', '');
+      });
+    });
+    var kn = el('<div class="zeile"><button type="button" class="knopf">prüfen</button></div>'); box.appendChild(kn);
+    function zeichne(mitFarbe) {
+      [].forEach.call(w.children, function (c, k) {
+        var drin = an.indexOf(k) >= 0; c.classList.toggle('an', drin); c.setAttribute('aria-pressed', drin ? 'true' : 'false');
+        c.classList.remove('richtig', 'falsch');
+        if (mitFarbe && drin) c.classList.add(a.r.indexOf(k) >= 0 ? 'richtig' : 'falsch');
+      });
+    }
+    function pruef() {
+      var falsch = an.filter(function (k) { return a.r.indexOf(k) < 0; }).length;
+      var fehlt = a.r.filter(function (k) { return an.indexOf(k) < 0; }).length;
+      var ok = !falsch && !fehlt;
+      zeichne(true);
+      var t = ok ? '✅ Richtig – alle gefunden!' : '❌ Noch nicht: ' + [fehlt ? (fehlt === 1 ? '1 richtiges Kärtchen fehlt' : fehlt + ' richtige Kärtchen fehlen') : '', falsch ? (falsch === 1 ? '1 Kärtchen ist falsch markiert' : falsch + ' Kärtchen sind falsch markiert') : ''].filter(Boolean).join(', ') + '.';
+      melde(box, ok ? 'ok' : 'nein', t);
+      merke(key, an.slice(), ok, box);
+    }
+    kn.querySelector('button').addEventListener('click', pruef);
+    zeichne(false);
+    if (S.i[key] && S.i[key].v && S.i[key].v.length) pruef();
+  }
+  function mische(n, seed) {
+    var idx = []; for (var i = 0; i < n; i++) idx.push(i);
+    var s = seed; function r() { s = (s * 9301 + 49297) % 233280; return s / 233280; }
+    for (var j = n - 1; j > 0; j--) { var k = Math.floor(r() * (j + 1)); var t = idx[j]; idx[j] = idx[k]; idx[k] = t; }
+    var sortiert = true; for (i = 0; i < n; i++) if (idx[i] !== i) sortiert = false;
+    if (sortiert) idx.reverse();
+    return idx;
+  }
+  function itemReihe(st, a, key, box) {
+    var seed = 0; for (var i = 0; i < key.length; i++) seed += key.charCodeAt(i) * (i + 7);
+    var ord = mische(a.teile.length, seed), folge = [];
+    var ziel = el('<div class="reihe-ziel' + (a.waag ? ' waag' : '') + '"><span class="leer">Tippe unten an …</span></div>');
+    var pool = el('<div class="reihe-pool"></div>');
+    var kn = el('<div class="zeile" style="margin-top:8px"><button type="button" class="knopf klein">↺ von vorn</button></div>');
+    box.appendChild(ziel); box.appendChild(pool); box.appendChild(kn);
+    ord.forEach(function (k) {
+      var b = el('<button type="button">' + a.teile[k] + '</button>'); b.dataset.k = k; pool.appendChild(b);
+      b.addEventListener('click', function () { if (folge.indexOf(k) >= 0) return; folge.push(k); zeichne(); pruef(); });
+    });
+    kn.querySelector('button').addEventListener('click', function () { folge = []; zeichne(); melde(box, '', ''); delete S.i[key]; sp(); stand(); });
+    function zeichne() {
+      ziel.innerHTML = folge.length ? folge.map(function (k) { return '<span>' + a.teile[k] + '</span>'; }).join(a.waag ? ' &lt; ' : '') : '<span class="leer">Tippe unten an …</span>';
+      [].forEach.call(pool.children, function (b) { b.disabled = folge.indexOf(+b.dataset.k) >= 0; });
+    }
+    function pruef() {
+      if (folge.length < a.teile.length) { melde(box, '', ''); return; }
+      var ok = folge.every(function (k, i) { return k === i; });
+      var erst = 0; while (erst < folge.length && folge[erst] === erst) erst++;
+      melde(box, ok ? 'ok' : 'nein', ok ? '✅ Richtig sortiert!' : '❌ Die Reihenfolge stimmt ab Position ' + (erst + 1) + ' noch nicht. Tippe „von vorn“.');
+      merke(key, folge.slice(), ok, box);
+    }
+    if (S.i[key] && S.i[key].v) { folge = S.i[key].v.slice(); zeichne(); pruef(); }
+  }
+  function itemPfad(st, a, key, box) {
+    var wrap = el('<div class="pfad"><div class="zeilen"></div><div class="optionen"></div><div class="zeile" style="margin-top:8px"><button type="button" class="knopf klein">↺ von vorn</button></div></div>');
+    box.appendChild(wrap);
+    var zeilen = wrap.querySelector('.zeilen'), opt = wrap.querySelector('.optionen'), weg = [a.start], ops = [];
+    function zeichne() {
+      zeilen.innerHTML = weg.map(function (n, i) { return '<div><span>' + a.knoten[n].t + '</span>' + (ops[i] ? '<span class="op">' + ops[i] + '</span>' : '') + '</div>'; }).join('');
+      var akt = a.knoten[weg[weg.length - 1]];
+      opt.innerHTML = '';
+      if (akt.ende) return;
+      akt.opts.forEach(function (o) {
+        var b = el('<button type="button">' + o.l + '</button>'); opt.appendChild(b);
+        b.addEventListener('click', function () {
+          if (o.n) { ops[weg.length - 1] = o.l === 'Seiten tauschen' ? '⇄' : o.l; weg.push(o.n); melde(box, '', ''); zeichne(); fertig(); }
+          else melde(box, 'nein', '❌ ' + o.fb);
+        });
+      });
+    }
+    function fertig() {
+      var ende = a.knoten[weg[weg.length - 1]].ende;
+      if (ende) { melde(box, 'ok', '✅ Geschafft: ' + a.knoten[weg[weg.length - 1]].t); }
+      merke(key, { w: weg.slice(), o: ops.slice() }, !!ende, box);
+    }
+    wrap.querySelector('.zeile button').addEventListener('click', function () { weg = [a.start]; ops = []; melde(box, '', ''); delete S.i[key]; sp(); stand(); zeichne(); });
+    if (S.i[key] && S.i[key].v && S.i[key].v.w) { weg = S.i[key].v.w.slice(); ops = S.i[key].v.o.slice(); zeichne(); if (S.i[key].ok) { box.classList.add('zeig'); melde(box, 'ok', '✅ Geschafft: ' + a.knoten[weg[weg.length - 1]].t); } }
+    else zeichne();
+  }
+
+  /* ---------- Werkzeuge ---------- */
+  var NS = 'http://www.w3.org/2000/svg';
+  function s(tag, at, txt) { var n = document.createElementNS(NS, tag); for (var k in at) n.setAttribute(k, at[k]); if (txt != null) n.textContent = txt; return n; }
+  var SCHRIFT = 'system-ui, Segoe UI, Arial, sans-serif';
+
+  function werkzeugEinsetz() {
+    var w = el('<div class="werkzeug"><h3>🧪 Einsetz-Maschine: Sind zwei Terme gleichwertig?</h3>' +
+      '<div class="zeile"><input type="text" value="x^2" aria-label="Term 1" autocomplete="off" autocapitalize="off" spellcheck="false"><input type="text" value="2x" aria-label="Term 2" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" class="knopf">vergleichen</button></div>' +
+      '<div class="tabelle-wrap"></div><p class="anzeige"></p></div>');
+    var ins = w.querySelectorAll('input'), tab = w.querySelector('.tabelle-wrap'), anz = w.querySelector('.anzeige');
+    function los() {
+      var a, b; try { a = TERM.parse(ins[0].value); b = TERM.parse(ins[1].value); } catch (e) { tab.innerHTML = ''; anz.textContent = '☝️ Bitte zwei Terme mit x eingeben, z. B. 2(x+3) und 2x+6.'; return; }
+      var va = TERM.variablen(a), vb = TERM.variablen(b), andere = Object.keys(va).concat(Object.keys(vb)).filter(function (v) { return v !== 'x'; });
+      if (andere.length) { tab.innerHTML = ''; anz.textContent = '☝️ Die Maschine kennt nur die Variable x.'; return; }
+      var xs = [-2, -1, 0, 1, 2, 3, 4], gleich = 0, gegen = null;
+      var h = '<table class="einsetz"><tr><th>x</th>' + xs.map(function (x) { return '<th>' + zt(x) + '</th>'; }).join('') + '</tr>';
+      var r1 = '<tr><th>' + esc(hoch(ins[0].value)) + '</th>', r2 = '<tr><th>' + esc(hoch(ins[1].value)) + '</th>';
+      xs.forEach(function (x) {
+        var p = TERM.wert(a, { x: x }), q = TERM.wert(b, { x: x }), g = Math.abs(p - q) < 1e-9; if (g) gleich++; else if (gegen === null) gegen = x;
+        r1 += '<td class="' + (g ? 'gl' : 'ungl') + '">' + zt(p) + '</td>'; r2 += '<td class="' + (g ? 'gl' : 'ungl') + '">' + zt(q) + '</td>';
+      });
+      tab.innerHTML = h + r1 + '</tr>' + r2 + '</tr></table>';
+      anz.innerHTML = gegen === null ? '🟢 Bei allen getesteten Zahlen gleich. Vermutlich gleichwertig – <b>sicher</b> bist du erst, wenn du durch Umformen zeigst, dass beide Terme gleich sind.'
+        : '🔴 Nicht gleichwertig: Gegenbeispiel x = ' + zt(gegen) + '.' + (gleich ? ' (Bei ' + gleich + ' Zahl' + (gleich > 1 ? 'en' : '') + ' stimmen sie zufällig überein – ein Beispiel reicht also nicht als Beweis!)' : '');
+    }
+    w.querySelector('button').addEventListener('click', los);
+    [].forEach.call(ins, function (i) { i.addEventListener('keydown', function (e) { if (e.key === 'Enter') los(); }); });
+    los(); return w;
+  }
+
+  function werkzeugFlaeche() {
+    var w = el('<div class="werkzeug"><h3>📏 Flächenmodell: Summe mal Summe am Beet</h3>' +
+      '<div class="tabs"><button type="button" class="an" data-p="4" data-q="1">Beet 2: (x + 4) · (x + 1)</button><button type="button" data-p="3" data-q="3">Blumenbeet: (x + 3) · (x + 3)</button><button type="button" data-p="6" data-q="0">Rechteck: x · (x + 6)</button></div>' +
+      '<div class="regler"><label for="fl-x">x =</label><input type="range" id="fl-x" min="1" max="6" step="1" value="3"><output>3</output><span class="klein">m</span></div>' +
+      '<svg viewBox="0 0 640 330" role="img" aria-label="Rechteck, zerlegt in Teilflächen"></svg><p class="anzeige"></p></div>');
+    var svg = w.querySelector('svg'), reg = w.querySelector('input'), out = w.querySelector('output'), anz = w.querySelector('.anzeige'), P = 4, Q = 1;
+    function zeichne() {
+      var x = +reg.value; out.textContent = x;
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      var bx = x + P, by = x + Q, sk = 40, ox = 70, oy = 40, XMAX = 6;
+      svg.setAttribute('viewBox', '0 0 ' + (ox + (XMAX + P) * sk + 20) + ' ' + (oy + (XMAX + Q) * sk + 10));
+      var X = x * sk, Pw = P * sk, Y = x * sk, Qh = Q * sk;
+      var teile = [
+        { x: ox, y: oy, w: X, h: Y, f: '#C8E6C9', t: 'x · x', z: x * x },
+        { x: ox + X, y: oy, w: Pw, h: Y, f: '#BBDEFB', t: P + ' · x', z: P * x },
+        { x: ox, y: oy + Y, w: X, h: Qh, f: '#FFE0B2', t: 'x · ' + Q, z: x * Q },
+        { x: ox + X, y: oy + Y, w: Pw, h: Qh, f: '#F8BBD0', t: P + ' · ' + Q, z: P * Q }
+      ].filter(function (t) { return t.w > 0 && t.h > 0; });
+      teile.forEach(function (t) {
+        svg.appendChild(s('rect', { x: t.x, y: t.y, width: t.w, height: t.h, fill: t.f, stroke: '#37474F', 'stroke-width': 2 }));
+        if (t.w > 34 && t.h > 30) {
+          svg.appendChild(s('text', { x: t.x + t.w / 2, y: t.y + t.h / 2 - 3, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 700, fill: '#1f2a27', 'font-family': SCHRIFT }, t.t));
+          svg.appendChild(s('text', { x: t.x + t.w / 2, y: t.y + t.h / 2 + 16, 'text-anchor': 'middle', 'font-size': 14, fill: '#37474F', 'font-family': SCHRIFT }, '= ' + zt(t.z) + ' m²'));
+        } else if (t.h > 12 && t.w > 30) {
+          svg.appendChild(s('text', { x: t.x + t.w / 2, y: t.y + t.h / 2 + 5, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#1f2a27', 'font-family': SCHRIFT }, t.t + ' = ' + zt(t.z)));
+        }
+      });
+      function mass(x1, y1, x2, y2, txt, waag) {
+        svg.appendChild(s('line', { x1: x1, y1: y1, x2: x2, y2: y2, stroke: '#C62828', 'stroke-width': 2 }));
+        if (waag) svg.appendChild(s('text', { x: (x1 + x2) / 2, y: y1 - 7, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: '#C62828', 'font-family': SCHRIFT }, txt));
+        else svg.appendChild(s('text', { x: x1 - 8, y: (y1 + y2) / 2 + 5, 'text-anchor': 'end', 'font-size': 15, 'font-weight': 700, fill: '#C62828', 'font-family': SCHRIFT }, txt));
+      }
+      mass(ox, oy - 12, ox + X, oy - 12, 'x', true); if (P) mass(ox + X, oy - 12, ox + X + Pw, oy - 12, String(P), true);
+      mass(ox - 12, oy, ox - 12, oy + Y, 'x', false); if (Q) mass(ox - 12, oy + Y, ox - 12, oy + Y + Qh, String(Q), false);
+      var summe = teile.map(function (t) { return zt(t.z); }).join(' + ');
+      var name = Q === 0 ? 'x · (x + ' + P + ')' : '(x + ' + P + ') · (x + ' + Q + ')';
+      anz.innerHTML = 'Bei x = ' + x + ': ' + name + ' = ' + bx + ' · ' + by + ' = <b>' + (bx * by) + ' m²</b> · Teilflächen: ' + summe + ' = <b>' + teile.reduce(function (a, t) { return a + t.z; }, 0) + ' m²</b> ✓<br><span class="klein">Schreibe die Teilflächen als Terme und addiere sie – das ist dein ausmultiplizierter Term.</span>';
+    }
+    [].forEach.call(w.querySelectorAll('.tabs button'), function (b) {
+      b.addEventListener('click', function () {
+        [].forEach.call(w.querySelectorAll('.tabs button'), function (c) { c.classList.remove('an'); }); b.classList.add('an');
+        P = +b.dataset.p; Q = +b.dataset.q; zeichne();
+      });
+    });
+    reg.addEventListener('input', zeichne); zeichne(); return w;
+  }
+
+  function werkzeugTarif() {
+    var w = el('<div class="werkzeug"><h3>📈 Kosten-Diagramm: Baumarkt oder Gartenclub?</h3>' +
+      '<div class="regler"><label for="tf-x">Tage:</label><input type="range" id="tf-x" min="0" max="16" step="1" value="4"><output>4</output></div>' +
+      '<svg viewBox="0 0 640 330" role="img" aria-label="Diagramm: Kosten in Euro über der Anzahl der Tage"></svg><p class="anzeige"></p></div>');
+    var svg = w.querySelector('svg'), reg = w.querySelector('input'), out = w.querySelector('output'), anz = w.querySelector('.anzeige');
+    var L = 60, R = 610, T = 20, U = 290, XM = 16, YM = 130;
+    function px(x) { return L + (R - L) * x / XM; } function py(y) { return U - (U - T) * y / YM; }
+    function zeichne() {
+      var d = +reg.value; out.textContent = d;
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      for (var y = 0; y <= YM; y += 20) {
+        svg.appendChild(s('line', { x1: L, y1: py(y), x2: R, y2: py(y), stroke: '#e0e6e3', 'stroke-width': 1 }));
+        svg.appendChild(s('text', { x: L - 8, y: py(y) + 5, 'text-anchor': 'end', 'font-size': 13, fill: '#5b6864', 'font-family': SCHRIFT }, y + ' €'));
+      }
+      for (var x = 0; x <= XM; x += 2) svg.appendChild(s('text', { x: px(x), y: U + 20, 'text-anchor': 'middle', 'font-size': 13, fill: '#5b6864', 'font-family': SCHRIFT }, x));
+      svg.appendChild(s('text', { x: R, y: U + 38, 'text-anchor': 'end', 'font-size': 13, fill: '#5b6864', 'font-family': SCHRIFT }, 'Anzahl der Tage'));
+      svg.appendChild(s('line', { x1: L, y1: U, x2: R, y2: U, stroke: '#37474F', 'stroke-width': 2 }));
+      svg.appendChild(s('line', { x1: L, y1: T, x2: L, y2: U, stroke: '#37474F', 'stroke-width': 2 }));
+      function punkte(f) { var p = ''; for (var x = 0; x <= XM; x++) p += px(x) + ',' + py(f(x)) + ' '; return p; }
+      svg.appendChild(s('polyline', { points: punkte(function (x) { return 7.5 * x; }), fill: 'none', stroke: '#E65100', 'stroke-width': 3 }));
+      svg.appendChild(s('polyline', { points: punkte(function (x) { return 40 + 3 * x; }), fill: 'none', stroke: '#2E7D32', 'stroke-width': 3 }));
+      for (x = 0; x <= XM; x++) {
+        svg.appendChild(s('circle', { cx: px(x), cy: py(7.5 * x), r: 3.5, fill: '#E65100' }));
+        svg.appendChild(s('circle', { cx: px(x), cy: py(40 + 3 * x), r: 3.5, fill: '#2E7D32' }));
+      }
+      svg.appendChild(s('text', { x: px(14.2), y: py(7.5 * 14) - 10, 'font-size': 14, 'font-weight': 700, fill: '#E65100', 'font-family': SCHRIFT, 'text-anchor': 'end' }, 'Baumarkt'));
+      svg.appendChild(s('text', { x: px(16), y: py(40 + 3 * 16) + 30, 'font-size': 14, 'font-weight': 700, fill: '#2E7D32', 'font-family': SCHRIFT, 'text-anchor': 'end' }, 'Gartenclub'));
+      svg.appendChild(s('line', { x1: px(d), y1: T, x2: px(d), y2: U, stroke: '#3559A8', 'stroke-width': 2, 'stroke-dasharray': '6 4' }));
+      var a = 7.5 * d, b = 40 + 3 * d;
+      svg.appendChild(s('circle', { cx: px(d), cy: py(a), r: 7, fill: 'none', stroke: '#E65100', 'stroke-width': 3 }));
+      svg.appendChild(s('circle', { cx: px(d), cy: py(b), r: 7, fill: 'none', stroke: '#2E7D32', 'stroke-width': 3 }));
+      var bes = Math.abs(a - b) < 1e-9 ? 'gleich teuer' : a < b ? '<b style="color:#E65100">Baumarkt</b> ist günstiger' : '<b style="color:#2E7D32">Gartenclub</b> ist günstiger';
+      anz.innerHTML = d + ' Tage: Baumarkt 7,5 · ' + d + ' = <b>' + zt(a) + ' €</b> · Gartenclub 40 + 3 · ' + d + ' = <b>' + zt(b) + ' €</b> → ' + bes + '.';
+    }
+    reg.addEventListener('input', zeichne); zeichne(); return w;
+  }
+
+  function werkzeugMuster() {
+    var w = el('<div class="werkzeug"><h3>🧱 Pflaster-Designer</h3>' +
+      '<div class="regler"><label for="mu-n">Beete n =</label><input type="range" id="mu-n" min="1" max="7" step="1" value="3"><output>3</output></div>' +
+      '<div class="tabs"><button type="button" class="an" data-b="0">Normal</button><button type="button" data-b="mia">Noras Blick</button><button type="button" data-b="elif">Aylins Blick</button><button type="button" data-b="tom">Finns Blick</button><button type="button" data-b="ole">Oles Blick</button></div>' +
+      '<svg viewBox="0 0 640 190" role="img" aria-label="Beetreihe mit grauen Pflastersteinen"></svg><p class="anzeige"></p>' +
+      '<div class="zeile"><button type="button" class="knopf klein">🔢 Steine zählen lassen</button></div></div>');
+    var svg = w.querySelector('svg'), reg = w.querySelector('input'), out = w.querySelector('output'), anz = w.querySelector('.anzeige'), blick = '0', zaehl = false;
+    var FB = ['#90A4AE', '#FFB74D', '#4FC3F7', '#AED581', '#BA68C8', '#F06292', '#4DB6AC', '#FFD54F'];
+    function zeichne() {
+      var n = +reg.value; out.textContent = n;
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      var spalten = 2 * n + 1, z = Math.min(40, 600 / spalten), ox = (640 - spalten * z) / 2, oy = 30;
+      for (var r = 0; r < 3; r++) for (var c = 0; c < spalten; c++) {
+        var beet = r === 1 && c % 2 === 1, f = beet ? '#E8F5E9' : '#90A4AE';
+        if (!beet && blick === 'elif') { var blk = c <= 2 ? 0 : Math.floor((c - 1) / 2); f = FB[1 + (blk % 7)]; if (c <= 2) f = '#FFB74D'; }
+        if (!beet && blick === 'tom') { f = c === 0 ? '#FFB74D' : FB[1 + (Math.floor((c - 1) / 2) % 6) + 1]; }
+        svg.appendChild(s('rect', { x: ox + c * z, y: oy + r * z, width: z, height: z, fill: f, stroke: '#37474F', 'stroke-width': 2 }));
+        if (beet) svg.appendChild(s('text', { x: ox + c * z + z / 2, y: oy + r * z + z / 2 + 6, 'text-anchor': 'middle', 'font-size': Math.min(18, z * .5), fill: '#2E7D32', 'font-family': SCHRIFT }, '🌱'));
+      }
+      var txt = '';
+      if (blick === 'mia') {
+        svg.appendChild(s('rect', { x: ox - 4, y: oy - 4, width: spalten * z + 8, height: 3 * z + 8, fill: 'none', stroke: '#1565C0', 'stroke-width': 4, 'stroke-dasharray': '8 5' }));
+        for (var c2 = 1; c2 < spalten; c2 += 2) svg.appendChild(s('text', { x: ox + c2 * z + z / 2, y: oy + 3 * z + 26, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: '#C62828', 'font-family': SCHRIFT }, '−1'));
+        svg.appendChild(s('text', { x: 320, y: 18, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#1565C0', 'font-family': SCHRIFT }, '3 Reihen · (2n + 1) Felder = 3 · ' + spalten));
+        txt = 'Nora: Großes Rechteck mit 3 · (2n + 1) Feldern, davon die n Beete abziehen: 3 · (2 · ' + n + ' + 1) − ' + n + '.';
+      } else if (blick === 'elif') {
+        txt = 'Aylin: Das erste Beet hat 8 Steine (orange). Jedes weitere Beet bringt 5 neue Steine (jede Farbe ein Paket): 8 + 5 · (' + n + ' − 1).';
+      } else if (blick === 'tom') {
+        txt = 'Finn: Die linke Spalte hat 3 Steine (orange). Jedes Beet bringt rechts davon 5 Steine mit (jede Farbe ein Paket): 5 · ' + n + ' + 3.';
+      } else if (blick === 'ole') {
+        for (var k = 0; k < n; k++) {
+          var cx = ox + (2 * k) * z;
+          svg.appendChild(s('rect', { x: cx + 3, y: oy + 3, width: 3 * z - 6, height: 3 * z - 6, fill: 'none', stroke: k % 2 ? '#C62828' : '#6A1B9A', 'stroke-width': 4, rx: 4 }));
+        }
+        for (var g = 1; g < n; g++) svg.appendChild(s('text', { x: ox + 2 * g * z + z / 2, y: oy + 3 * z + 26, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#C62828', 'font-family': SCHRIFT }, '2× gezählt'));
+        txt = 'Ole zählt um jedes Beet 8 Steine: 8 · ' + n + ' = ' + (8 * n) + '. Aber die Spalten zwischen zwei Beeten zählt er doppelt!';
+      }
+      anz.innerHTML = (txt ? txt + '<br>' : '') + (zaehl ? 'Gezählt: <b>' + (5 * n + 3) + ' graue Steine</b> bei n = ' + n + '.' : '<span class="klein">Zähle selbst – oder tippe „Steine zählen lassen“.</span>');
+    }
+    [].forEach.call(w.querySelectorAll('.tabs button'), function (b) {
+      b.addEventListener('click', function () { [].forEach.call(w.querySelectorAll('.tabs button'), function (c) { c.classList.remove('an'); }); b.classList.add('an'); blick = b.dataset.b; zeichne(); });
+    });
+    w.querySelector('.zeile button').addEventListener('click', function () { zaehl = !zaehl; this.textContent = zaehl ? '🙈 Zählung verbergen' : '🔢 Steine zählen lassen'; zeichne(); });
+    reg.addEventListener('input', zeichne); zeichne(); return w;
+  }
+  var WERKZEUGE = { einsetz: werkzeugEinsetz, flaeche: werkzeugFlaeche, tarif: werkzeugTarif, muster: werkzeugMuster };
+
+  /* ---------- Checkliste ---------- */
+  function checkliste() {
+    var w = el('<div style="margin-top:14px"><h3 style="font-size:1.05rem">✅ Meine Checkliste für Mittwoch</h3></div>');
+    CHECKLISTE.forEach(function (c, i) {
+      var z = el('<div class="ck"><div>' + c[0] + ' <span class="hin">→ Station ' + c[1] + '</span></div><div class="ampel" role="group" aria-label="Selbsteinschätzung">' +
+        '<button type="button" data-a="g" aria-label="kann ich">🟢</button><button type="button" data-a="y" aria-label="noch unsicher">🟡</button><button type="button" data-a="r" aria-label="muss ich üben">🔴</button></div></div>');
+      var bs = z.querySelectorAll('button');
+      function setz(a) { [].forEach.call(bs, function (b) { b.classList.toggle('an', b.dataset.a === a); b.setAttribute('aria-pressed', b.dataset.a === a ? 'true' : 'false'); }); }
+      [].forEach.call(bs, function (b) { b.addEventListener('click', function () { S.ck[i] = b.dataset.a; sp(); setz(b.dataset.a); }); });
+      if (S.ck[i]) setz(S.ck[i]);
+      w.appendChild(z);
+    });
+    w.appendChild(el('<p class="klein" style="margin-top:10px">Alles 🔴 und 🟡 übst du zu Hause mit der <b>Übungsseite</b> – die Nummern auf der Übungsseite passen zu den Stationen.</p>'));
+    return w;
+  }
+
+  /* ---------- Stationen bauen ---------- */
+  var BAU = { zahl: itemZahl, term: itemTerm, formel: itemFormel, wahl: itemWahl, mehr: itemMehr, reihe: itemReihe, pfad: itemPfad };
+  function baue() {
+    var ziel = document.getElementById('stationen');
+    STATIONEN.forEach(function (st) {
+      var sec = el('<section class="st" id="st-' + st.id + '" style="border-left-color:' + FARBE[st.stufe] + '"><h2><span>' + st.icon + ' ' + (st.id !== 'S' && st.id !== 'X' ? 'Station ' + st.id + ' · ' : '') + st.titel + '</span><span class="ok"></span></h2>' +
+        '<div class="marken">' + (STERNE[st.stufe] ? '<span class="marke stern">' + STERNE[st.stufe] + '</span>' : '') + '<span class="marke">' + st.teil + '</span></div>' +
+        '<p class="story">' + st.story + '</p>' + (st.merk ? '<div class="box merk"><span class="box-titel">Merke</span>' + st.merk + '</div>' : '') +
+        '<p><b>' + st.auftrag + '</b></p></section>');
+      if (st.werkzeug) sec.appendChild(WERKZEUGE[st.werkzeug]());
+      st.aufgaben.forEach(function (a, n) {
+        var key = st.id + '.' + a.id;
+        var box = el('<div class="it" id="a-' + st.id + '-' + a.id + '"><div class="q"><span class="nr">' + st.id + (n + 1) + '</span> ' + a.frage + '</div></div>');
+        BAU[a.typ](st, a, key, box);
+        box.appendChild(el('<div class="rm" aria-live="polite"></div>'));
+        var loes = a.loes ? '<b>' + a.loes + '</b> · ' : (a.typ === 'zahl' ? '<b>' + zt(a.l) + '</b> · ' : '');
+        box.appendChild(el('<div class="weg">✔ ' + loes + a.weg + '</div>'));
+        sec.appendChild(box);
+      });
+      if (st.checkliste) sec.appendChild(checkliste());
+      if (!st.tipps) { ziel.appendChild(sec); return; }
+      var hilfe = el('<div class="hilfe"><button type="button" class="knopf klein">💡 Tipp 1</button><button type="button" class="knopf klein" disabled>💡 Tipp 2</button><button type="button" class="knopf klein">👀 Lösungswege zeigen</button></div>');
+      var t1 = el('<div class="tippbox">💡 <b>Tipp 1:</b> ' + st.tipps[0] + '</div>'), t2 = el('<div class="tippbox">💡 <b>Tipp 2:</b> ' + st.tipps[1] + '</div>');
+      var kn = hilfe.querySelectorAll('button');
+      kn[0].addEventListener('click', function () { t1.classList.toggle('auf'); kn[1].disabled = false; });
+      kn[1].addEventListener('click', function () { t2.classList.toggle('auf'); });
+      kn[2].addEventListener('click', function () {
+        if (!confirm('Erst selbst versuchen! Trotzdem alle Lösungswege dieser Station zeigen?')) return;
+        [].forEach.call(sec.querySelectorAll('.it'), function (i) { i.classList.add('zeig'); });
+      });
+      sec.appendChild(hilfe); sec.appendChild(t1); sec.appendChild(t2);
+      ziel.appendChild(sec);
+    });
+    // Lageplan-Kacheln
+    var k = document.getElementById('kacheln');
+    STATIONEN.forEach(function (st) {
+      var a = el('<a class="kachel" href="#st-' + st.id + '" id="k-' + st.id + '" style="border-top-color:' + FARBE[st.stufe] + '"><div class="z1"><span>' + st.icon + ' ' + (st.id === 'S' || st.id === 'X' ? '' : st.id + ' · ') + kurz(st) + '</span><span class="pkt"></span></div><div class="z2">' + (STERNE[st.stufe] || st.teil) + '</div></a>');
+      k.appendChild(a);
+    });
+  }
+  function kurz(st) { return { S: 'Startcheck', A: 'Werkzeugkiste', B: 'Term-Detektor', C: 'Beete-Baustelle', D: 'Stimmt das immer?', E: 'Gleichungen mit Produkten', F: 'Formel-Werkstatt', G: 'Rasenmäher-Verleih', H: 'Pflaster-Designer', X: 'Exit-Ticket' }[st.id] || st.titel; }
+
+  /* ---------- Stand, Route ---------- */
+  function stand() {
+    var ges = 0, ok = 0;
+    STATIONEN.forEach(function (st) {
+      var g = 0; st.aufgaben.forEach(function (a) { if (S.i[st.id + '.' + a.id] && S.i[st.id + '.' + a.id].ok) g++; });
+      ges += st.aufgaben.length; ok += g;
+      var o = document.querySelector('#st-' + st.id + ' > h2 .ok'); if (o) o.textContent = g === st.aufgaben.length ? '✅ geschafft' : (g ? g + ' / ' + st.aufgaben.length : '');
+      var p = document.querySelector('#k-' + st.id + ' .pkt'); if (p) { p.textContent = g + '/' + st.aufgaben.length; p.className = 'pkt' + (g === st.aufgaben.length ? ' fertig' : ''); }
+    });
+    document.getElementById('gesamt').textContent = 'Gesamt: ' + ok + ' / ' + ges + ' ✅';
+    document.getElementById('gesamtbalken').style.width = Math.round(100 * ok / ges) + '%';
+    route();
+  }
+  function route() {
+    var sc = STATIONEN[0], box = document.getElementById('route');
+    var erledigt = sc.aufgaben.filter(function (a) { return S.i['S.' + a.id] && S.i['S.' + a.id].v != null && S.i['S.' + a.id].v !== ''; });
+    [].forEach.call(document.querySelectorAll('.kachel'), function (k) { k.classList.remove('empf'); });
+    if (erledigt.length < sc.aufgaben.length) {
+      box.className = 'route auf';
+      box.innerHTML = '🧭 Starte mit dem <a href="#st-S">Startcheck</a> (' + erledigt.length + ' von ' + sc.aufgaben.length + ' bearbeitet). Danach erscheint hier deine Route.';
+      return;
+    }
+    var schwach = [];
+    sc.aufgaben.forEach(function (a) { if (!(S.i['S.' + a.id] && S.i['S.' + a.id].ok) && schwach.indexOf(a.route) < 0) schwach.push(a.route); });
+    var reihe = 'ABCEF'.split('').filter(function (x) { return schwach.indexOf(x) >= 0; });
+    var pflicht = ['G', 'H'], profi = ['D'];
+    function chip(id) { var st = STATIONEN.filter(function (s) { return s.id === id; })[0]; var k = document.getElementById('k-' + id); if (k) k.classList.add('empf'); return '<a class="chip" href="#st-' + id + '">' + st.icon + ' ' + id + ' · ' + kurz(st) + '</a>'; }
+    var h = '<b>🧭 Deine Route:</b><br>';
+    if (reihe.length) h += 'Zuerst üben: ' + reihe.map(chip).join('') + '<br>';
+    else h += '🎉 Startcheck fehlerfrei! Du startest direkt bei den Profi-Aufgaben.<br>';
+    h += 'Für alle: ' + pflicht.map(chip).join('') + '<br>Profi und Begründen: ' + profi.concat(reihe.length ? [] : ['C', 'E']).filter(function (x, i, a) { return a.indexOf(x) === i; }).map(chip).join('') + '<br>Zum Schluss: ' + chip('X');
+    box.className = 'route auf'; box.innerHTML = h;
+  }
+
+  baue(); stand();
+  document.getElementById('reset').addEventListener('click', function () { if (confirm('Alle Eingaben und die Checkliste auf diesem Gerät löschen?')) { S = { i: {}, ck: {} }; sp(); location.reload(); } });
+  window.LABOR = { S: function () { return S; }, STATIONEN: STATIONEN };
+})();
+</script>
+</body>
+</html>

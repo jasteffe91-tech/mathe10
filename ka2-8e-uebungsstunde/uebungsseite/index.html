@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<meta name="robots" content="noindex">
+<title>Übungsseite KA 2 · Terme und Gleichungen · Mathe 8 E</title>
+<style>
+/* Übungsseite zur KA 2 (Terme und Gleichungen), Mathe 8 E – Stand 07.12.2026
+   Druck: A4 hochkant. Aufgaben (Seite 1–3) und Lösungen (ab Seite 4) getrennt druckbar. */
+@page{size:A4;margin:13mm 14mm 14mm}
+:root{--dunkel:#1B4D3E;--linie:#c9d3ce;--grau:#55635e;--s1:#2E7D32;--s2:#C98A0B;--s3:#C8462E}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1f2a27;line-height:1.38;font-size:10.6pt;background:#eef2f0}
+.blatt{max-width:190mm;margin:0 auto;background:#fff;padding:10mm 11mm}
+@media screen{.blatt{margin:14px auto;box-shadow:0 2px 14px rgba(0,0,0,.12);border-radius:6px}}
+@media print{body{background:#fff}.blatt{padding:0;max-width:none}.nurbild{display:none}}
+.kopf{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid var(--dunkel);padding-bottom:5px;margin-bottom:8px;gap:10px}
+.kopf h1{font-size:17pt;margin:0;color:var(--dunkel);line-height:1.1}
+.kopf .kicker{font-size:8pt;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--dunkel);margin:0 0 2px}
+.kopf .name{font-size:9.5pt;white-space:nowrap}
+.hinweis{display:grid;grid-template-columns:1.25fr 1fr;gap:8px;margin:6px 0 8px}
+.kasten{border:1.5px solid var(--linie);border-radius:6px;padding:6px 9px;font-size:9.3pt}
+.kasten b.t{display:block;font-size:8pt;letter-spacing:.07em;text-transform:uppercase;color:var(--dunkel);margin-bottom:2px}
+.kasten ul{margin:0;padding-left:14px}.kasten li{margin:1px 0}
+.op{display:grid;grid-template-columns:auto 1fr;gap:1px 8px}
+.op b{color:var(--dunkel)}
+h2{font-size:12pt;margin:11px 0 4px;padding:3px 8px;border-left:6px solid var(--s1);background:#f2f6f4;color:var(--dunkel);display:flex;justify-content:space-between;gap:8px;break-after:avoid}
+h2 .meta{font-size:8.5pt;font-weight:600;color:var(--grau);white-space:nowrap}
+h2.s2{border-color:var(--s2)}h2.s3{border-color:var(--s3)}
+.a{margin:5px 0 7px;break-inside:avoid}
+.a > .nr{font-weight:800;color:var(--dunkel);margin-right:4px}
+.stern{font-size:8.5pt;color:#8a5a00;font-weight:700;white-space:nowrap}
+.reihe{display:grid;grid-template-columns:repeat(3,1fr);gap:2px 14px;margin:3px 0 0 18px}
+.reihe.zwei{grid-template-columns:repeat(2,1fr)}
+.reihe.vier{grid-template-columns:repeat(4,1fr)}
+.kreuz{display:grid;grid-template-columns:repeat(3,1fr);gap:3px 14px;margin:3px 0 0 18px}
+.kreuz span::before{content:"☐ ";font-size:11pt}
+.einzug{margin-left:18px}
+table{border-collapse:collapse;margin:4px 0 0 18px;font-variant-numeric:tabular-nums}
+th,td{border:1px solid #9aa8a2;padding:3px 10px;min-width:22mm;text-align:center;height:7mm}
+th{background:#e8efeb}
+.rechnung{display:inline-block;border:1px dashed #9aa8a2;border-radius:5px;padding:4px 10px;margin:3px 0 0 18px;font-variant-numeric:tabular-nums;line-height:1.55}
+.bild{display:block;width:100%;max-width:120mm;margin:3px 0 0 18px}
+.klein-bild{max-width:95mm}
+.zwei-spalten{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}
+.bruch{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-size:.88em;margin:0 .1em}
+.bruch > span:first-child{border-bottom:1.3px solid currentColor;padding:0 .12em}
+.seitenwechsel{break-before:page}
+.loes h2{border-color:#3559A8}
+.loes .a{font-size:9.6pt;margin:3px 0 5px}
+.loes .w{color:#24413a}
+.fuss{margin-top:10px;font-size:8.3pt;color:var(--grau);border-top:1px solid var(--linie);padding-top:4px}
+.drucken{display:block;margin:10px auto;text-align:center}
+.drucken button{font:inherit;font-weight:700;padding:8px 14px;border-radius:8px;border:2px solid var(--dunkel);background:#fff;color:var(--dunkel);cursor:pointer;margin:0 4px}
+@media print{.drucken{display:none}}
+body.nur-aufgaben .loes{display:none}
+body.nur-loesungen .aufgaben{display:none}
+body.nur-loesungen .loes.seitenwechsel{break-before:auto}
+</style>
+</head>
+<body>
+<div class="blatt">
+
+<section class="aufgaben">
+<div class="kopf">
+  <div><p class="kicker">Mathe 8 E · Übungsseite · KA 2 am Mi 09.12.</p><h1>Fit für Terme und Gleichungen</h1></div>
+  <div class="name">Name: ______________________</div>
+</div>
+
+<div class="hinweis">
+  <div class="kasten"><b class="t">So übst du</b>
+    <ul>
+      <li>Rechne <b>im Heft</b>, mit Rechenweg. Bei Gleichungen: Strich | und <b>Probe</b>.</li>
+      <li>Fang mit den Bausteinen an, die auf deiner Checkliste 🔴 oder 🟡 sind. Die Station im Lernlabor steht dabei.</li>
+      <li>Baustein 1 ohne Taschenrechner – stell dir einen Timer auf 12 Minuten.</li>
+      <li>Lösungen hinten: <b>erst rechnen, dann vergleichen</b>. Fehler im Heft mit Grün verbessern.</li>
+      <li>★ Basis · ★★ Standard · ★★★ Profi. Binomische Formeln brauchst du nicht – rechne „jeder mit jedem“.</li>
+    </ul>
+  </div>
+  <div class="kasten"><b class="t">Operatoren – was wird verlangt?</b>
+    <div class="op">
+      <b>Berechne</b><span>Rechenweg aufschreiben, Ergebnis mit Einheit.</span>
+      <b>Bestimme</b><span>Weg frei wählbar – aber nachvollziehbar (z. B. mit Gleichung).</span>
+      <b>Stelle auf</b><span>Term oder Gleichung aus Text oder Bild bilden.</span>
+      <b>Überprüfe</b><span>rechnen und dann entscheiden: stimmt / stimmt nicht.</span>
+      <b>Begründe</b><span>mit Rechnung oder Argument zeigen, warum.</span>
+      <b>Erkläre</b><span>in ganzen Sätzen, z. B. an der Zeichnung.</span>
+    </div>
+  </div>
+</div>
+
+<h2>1 · Ohne Taschenrechner <span class="meta">★ · Lernlabor Station A</span></h2>
+<div class="a"><span class="nr">1.1</span> Berechne.
+  <div class="reihe"><span>a) (−2) · (−3) · (−5)</span><span>b) −8 − 7 + 20</span><span>c) 12 − (−3) − 5</span><span>d) (−56) : 7 + 10</span><span>e) 6 − 3 · (−2)</span><span>f) (−1)⁵ + (−1)⁴</span></div></div>
+<div class="a"><span class="nr">1.2</span> Ergänze die Tabelle (Rechtecke; u = Umfang, A = Flächeninhalt).
+  <table><tr><th>a</th><th>b</th><th>u</th><th>A</th></tr>
+  <tr><td>7 cm</td><td>5 cm</td><td></td><td></td></tr>
+  <tr><td>12 cm</td><td></td><td>40 cm</td><td></td></tr>
+  <tr><td></td><td>6 cm</td><td></td><td>54 cm²</td></tr>
+  <tr><td colspan="2">Quadrat: a = ?</td><td>28 cm</td><td></td></tr>
+  <tr><td></td><td></td><td>20 cm</td><td>24 cm² <span class="stern">★★★</span></td></tr></table></div>
+<div class="a"><span class="nr">1.3</span> Ordne der Größe nach. Setze &lt; oder = ein. <span class="stern">Achtung: Zwei Zahlen sind gleich groß!</span>
+  <div class="einzug" style="margin-top:3px">0,7 &nbsp;&nbsp; <span class="bruch"><span>3</span><span>4</span></span> &nbsp;&nbsp; 68 % &nbsp;&nbsp; <span class="bruch"><span>7</span><span>10</span></span> &nbsp;&nbsp; 0,72</div></div>
+<div class="a"><span class="nr">1.4</span> a) 5 Gießkannen fassen zusammen 45 Liter. Wie viel fassen 8 Gießkannen?<br>
+  <span style="margin-left:18px">b) Für 4 Beete braucht man 14 Säcke Erde. Wie viele Säcke braucht man für 10 Beete? <span class="stern">★★</span></span></div>
+<div class="a"><span class="nr">1.5</span> Die Waage ist im Gleichgewicht. Alle Würfel sind gleich schwer, alle Kugeln auch. a) Stelle eine Gleichung auf (ein Würfel wiegt x Kugeln). b) Löse sie mit Waage-Schritten.
+  <svg viewBox="0 0 520 150" class="bild" role="img" aria-label="Balkenwaage im Gleichgewicht: links 4 Würfel und 1 Kugel, rechts 1 Würfel und 10 Kugeln"><polygon points="245,140 275,140 260,62" fill="#cfd8dc" stroke="#37474f" stroke-width="2"/><line x1="40" y1="62" x2="480" y2="62" stroke="#37474f" stroke-width="7" stroke-linecap="round"/><circle cx="260" cy="62" r="8" fill="#37474f"/><line x1="40" y1="63" x2="50" y2="118" stroke="#78909c" stroke-width="2"/><line x1="220" y1="63" x2="210" y2="118" stroke="#78909c" stroke-width="2"/><rect x="30" y="118" width="200" height="10" rx="5" fill="#90a4ae"/><line x1="300" y1="63" x2="310" y2="118" stroke="#78909c" stroke-width="2"/><line x1="480" y1="63" x2="470" y2="118" stroke="#78909c" stroke-width="2"/><rect x="290" y="118" width="200" height="10" rx="5" fill="#90a4ae"/><rect x="40" y="92" width="24" height="24" rx="3" fill="#f8d7da" stroke="#c62828" stroke-width="2"/><text x="52" y="110" font-size="14" font-weight="700" text-anchor="middle" fill="#c62828" font-family="system-ui,Segoe UI,Arial,sans-serif">x</text><rect x="70" y="92" width="24" height="24" rx="3" fill="#f8d7da" stroke="#c62828" stroke-width="2"/><text x="82" y="110" font-size="14" font-weight="700" text-anchor="middle" fill="#c62828" font-family="system-ui,Segoe UI,Arial,sans-serif">x</text><rect x="100" y="92" width="24" height="24" rx="3" fill="#f8d7da" stroke="#c62828" stroke-width="2"/><text x="112" y="110" font-size="14" font-weight="700" text-anchor="middle" fill="#c62828" font-family="system-ui,Segoe UI,Arial,sans-serif">x</text><rect x="130" y="92" width="24" height="24" rx="3" fill="#f8d7da" stroke="#c62828" stroke-width="2"/><text x="142" y="110" font-size="14" font-weight="700" text-anchor="middle" fill="#c62828" font-family="system-ui,Segoe UI,Arial,sans-serif">x</text><circle cx="170" cy="106" r="10" fill="#dbe9f8" stroke="#1565c0" stroke-width="2"/><rect x="300" y="92" width="24" height="24" rx="3" fill="#f8d7da" stroke="#c62828" stroke-width="2"/><text x="312" y="110" font-size="14" font-weight="700" text-anchor="middle" fill="#c62828" font-family="system-ui,Segoe UI,Arial,sans-serif">x</text><circle cx="342" cy="106" r="10" fill="#dbe9f8" stroke="#1565c0" stroke-width="2"/><circle cx="365" cy="106" r="10" fill="#dbe9f8" stroke="#1565c0" stroke-width="2"/><circle cx="388" cy="106" r="10" fill="#dbe9f8" stroke="#1565c0" stroke-width="2"/><circle cx="411" cy="106" r="10" fill="#dbe9f8" stroke="#1565c0" stroke-width="2"/><circle cx="434" cy="106" r="10" fill="#dbe9f8" stroke="#1565c0" stroke-width="2"/><circle cx="457" cy="106" r="10" fill="#dbe9f8" stroke="#1565c0" stroke-width="2"/><circle cx="353" cy="84" r="10" fill="#dbe9f8" stroke="#1565c0" stroke-width="2"/><circle cx="376" cy="84" r="10" fill="#dbe9f8" stroke="#1565c0" stroke-width="2"/><circle cx="399" cy="84" r="10" fill="#dbe9f8" stroke="#1565c0" stroke-width="2"/><circle cx="422" cy="84" r="10" fill="#dbe9f8" stroke="#1565c0" stroke-width="2"/></svg></div>
+
+<h2>2 · Terme vereinfachen und vergleichen <span class="meta">★ · Station B</span></h2>
+<div class="a"><span class="nr">2.1</span> Vereinfache so weit wie möglich.
+  <div class="reihe"><span>a) 6a − 4b + 2a + 9b</span><span>b) 5y · 3y</span><span>c) 12 − (8 − m)</span><span>d) 4x − (2x + 3)</span><span>e) −5 · (3 − 2x)</span><span>f) 2x · 4 · x</span></div></div>
+<div class="a"><span class="nr">2.2</span> Kreuze alle Terme an, die zu <b>4 · (x − 1)</b> gleichwertig sind.
+  <div class="kreuz"><span>4x − 1</span><span>4x − 4</span><span>x + x + x + x − 4</span><span>−4 + 4x</span><span>3x</span><span>4 · x − 1 · 4</span></div></div>
+<div class="a"><span class="nr">2.3</span> Für x = 3 haben x² und 3x denselben Wert. Begründe, warum die Terme trotzdem <b>nicht</b> gleichwertig sind. <span class="stern">★★</span></div>
+
+<h2 class="s2">3 · Flächen mit Termen <span class="meta">★★ · Stationen C und D · Taschenrechner erlaubt</span></h2>
+<div class="a"><span class="nr">3.1</span> Auf dem Schulhof entstehen eine Spielfläche und ein Sandkasten (Maße in m).
+  <svg viewBox="0 0 560 200" class="bild" role="img" aria-label="Skizze: Rechteckige Spielfläche mit den Seiten x m und (x + 5) m, quadratischer Sandkasten mit der Seite (x + 3) m"><rect x="70" y="40" width="250" height="110" fill="#e3f2e1" stroke="#2e7d32" stroke-width="3"/><text x="195" y="100" font-size="17" font-weight="700" text-anchor="middle" fill="#2e7d32" font-family="system-ui,Segoe UI,Arial,sans-serif">Spielfläche</text><text x="60" y="100" font-size="16" font-weight="700" text-anchor="end" fill="#263238" font-family="system-ui,Segoe UI,Arial,sans-serif">x m</text><text x="195" y="175" font-size="16" font-weight="700" text-anchor="middle" fill="#263238" font-family="system-ui,Segoe UI,Arial,sans-serif">(x + 5) m</text><rect x="370" y="30" width="130" height="130" fill="#fbf0d9" stroke="#8d6e3a" stroke-width="3"/><text x="435" y="100" font-size="17" font-weight="700" text-anchor="middle" fill="#8d6e3a" font-family="system-ui,Segoe UI,Arial,sans-serif">Sandkasten</text><text x="435" y="185" font-size="16" font-weight="700" text-anchor="middle" fill="#263238" font-family="system-ui,Segoe UI,Arial,sans-serif">(x + 3) m</text><text x="508" y="100" font-size="16" font-weight="700" fill="#263238" font-family="system-ui,Segoe UI,Arial,sans-serif">(x + 3) m</text></svg>
+  <div class="einzug">a) Stelle einen Term für den <b>Umfang</b> der Spielfläche auf und vereinfache ihn.<br>
+  b) Stelle einen Term für den <b>Flächeninhalt</b> der Spielfläche auf und multipliziere aus.<br>
+  c) Berechne den Flächeninhalt des Sandkastens als Term (jeder mit jedem).<br>
+  d) Jonas sagt: „Der Sandkasten ist immer genau 9 m² größer als die Spielfläche.“ <b>Überprüfe</b> mit deinen Termen.<br>
+  e) Ändere die Seite (x + 5) der Spielfläche so, dass Jonas recht hat. Begründe mit Termen. <span class="stern">★★★</span></div></div>
+<div class="a"><span class="nr">3.2</span> Multipliziere aus und fasse zusammen.
+  <div class="reihe vier"><span>a) (x + 5)(x + 2)</span><span>b) (a − 3)(a + 7)</span><span>c) (2y + 1)(y + 4)</span><span>d) (x + 4)(x + 4) <span class="stern">★★★</span></span></div></div>
+
+<h2 class="s2">4 · Gleichungen <span class="meta">★★ · Station E</span></h2>
+<div class="a"><span class="nr">4.1</span> Löse die Gleichungen. Mache bei a) und d) die Probe.
+  <div class="reihe zwei"><span>a) 7x − 6 = 3x + 10</span><span>b) 2 · (x + 4) = 5x − 7</span><span>c) 9 − 2x = x − 9</span><span>d) (x + 4)(x − 1) = x² + 2x + 3</span><span>e) (x + 3)(x + 5) = (x + 1)(x + 4) + 23 <span class="stern">★★★</span></span></div></div>
+<div class="a"><span class="nr">4.2</span> Finde den Fehler, beschreibe ihn in einem Satz und rechne richtig.
+  <div class="zwei-spalten">
+    <div><span class="rechnung">Ben: &nbsp;4x − 3 = x + 9 &nbsp;&nbsp;| − x<br>3x − 3 = 9 &nbsp;&nbsp;| − 3<br>3x = 6 &nbsp;&nbsp;| : 3<br>x = 2</span></div>
+    <div><span class="rechnung">Ida: &nbsp;(x + 2)(x + 3) = x² + 3x + 12<br>x² + 5x + 5 = x² + 3x + 12 &nbsp;&nbsp;| − x²<br>5x + 5 = 3x + 12 &nbsp;&nbsp;| − 3x &nbsp;| − 5<br>2x = 7 &nbsp;→ &nbsp;x = 3,5</span></div>
+  </div></div>
+
+<h2 class="s2">5 · Formeln umstellen <span class="meta">★★ · Station F</span></h2>
+<div class="a"><span class="nr">5.1</span> Stelle die Formel nach der angegebenen Größe um. Mache eine Probe mit Zahlen.
+  <div class="reihe"><span>a) A = a · b &nbsp;nach a</span><span>b) L = 3a + 2b &nbsp;nach b</span><span>c) A = (g · h) : 2 &nbsp;nach g</span><span>d) V = a · a · h &nbsp;nach h</span><span>e) K = 25 + 4x &nbsp;nach x</span><span>f) u = 2 · (a + b) &nbsp;nach b <span class="stern">★★★</span></span></div></div>
+
+<h2 class="s2">6 · Sachaufgabe: Trampolinhalle <span class="meta">★★ · Station G</span></h2>
+<div class="a"><span class="nr">6.1</span> <b>Einzelticket:</b> 9 € pro Besuch. &nbsp; <b>Jahreskarte:</b> 50 € im Jahr und zusätzlich 4 € pro Besuch.
+  <div class="einzug">a) Berechne die Kosten für 6 Besuche mit beiden Angeboten.<br>
+  b) Stelle für beide Angebote einen Term für die Kosten bei x Besuchen auf.<br>
+  c) Bestimme mit einer Gleichung, ab wie vielen Besuchen die Jahreskarte günstiger ist. Gehe nach dem Sechs-Schritte-Verfahren vor.<br>
+  d) Lea geht jeden Monat zweimal. Welches Angebot empfiehlst du ihr? Begründe.<br>
+  e) Die Jahreskarte kostet ab nächstem Jahr 70 €. Ab wie vielen Besuchen lohnt sie sich dann? <span class="stern">★★★</span></div></div>
+
+<h2 class="s3">7 · Tieftauchen: Beete mit Rand <span class="meta">★★★ · Station H und D</span></h2>
+<div class="a"><span class="nr">7.1</span> Ein quadratisches Beet hat n · n helle Pflanzfelder. Rundherum liegt ein Rand aus grauen Platten.
+  <svg viewBox="0 0 420 135" class="bild klein-bild" role="img" aria-label="Quadratische Beete mit n mal n hellen Feldern und grauem Rand für n = 1, 2, 3"><rect x="20" y="20" width="16" height="16" fill="#9aa7ae" stroke="#37474f" stroke-width="1.5"/><rect x="36" y="20" width="16" height="16" fill="#9aa7ae" stroke="#37474f" stroke-width="1.5"/><rect x="52" y="20" width="16" height="16" fill="#9aa7ae" stroke="#37474f" stroke-width="1.5"/><rect x="20" y="36" width="16" height="16" fill="#9aa7ae" stroke="#37474f" stroke-width="1.5"/><rect x="36" y="36" width="16" height="16" fill="#eef7ec" stroke="#37474f" stroke-width="1.5"/><rect x="52" y="36" width="16" height="16" fill="#9aa7ae" stroke="#37474f" stroke-width="1.5"/><rect x="20" y="52" width="16" height="16" fill="#9aa7ae" stroke="#37474f" stroke-width="1.5"/><rect x="36" y="52" width="16" height="16" fill="#9aa7ae" stroke="#37474f" stroke-width="1.5"/><rect x="52" y="52" width="16" height="16" fill="#9aa7ae" stroke="#37474f" stroke-width="1.5"/><text x="44.0" y="122" font-size="15" font-weight="700" text-anchor="middle" fill="#263238" font-family="system-ui,Segoe UI,Arial,sans-serif">n = 1</text><rect x="138" y="20" width="16" height="16" fill="#9aa7ae" stroke="#37474f" stroke-width="1.5"/><rect x="154" y="20" width="16" height="16" fill="#9aa7ae" stroke="#37474f" stroke-width="1.5"/><rect x="170" y="20" width="16" height="16" fill="#9aa7ae" stroke="#37474f" stroke-width="1.5"/><rect x="186" y="20" width="16" height="16" fill="#9aa7ae" stroke="#37474f" stroke-width="1.5"/><rect x="138" y="36" width="16" height="16" fill="#9aa7ae" stroke="#37474f" stroke-width="1.5"/><rect x="154" y="36" width="16" height="16" fill="#eef7ec" stroke="#37474f" stroke-width="1.5"/><rect x="170" y="36" width="16" height="16" fill="#eef7ec" stroke="#37474f" stroke-width="1.5"/><rect x="186" y="36" width="16" height="16" fill="#9aa7ae" stroke="#37474f" stroke-width="1.5"/><rect x="138" y="52" width="16" height="16" fill="#9aa7ae" stroke="#37474f" stroke-width="1.5"/><rect x="154" y="52" width="16" height="16" fill="#eef7ec" stroke="#37474f" stroke-width="1.5"/><rect x="170" y="52" width="16" height="16" fill="#eef7ec" stroke="#37474f" stroke-width="1.5"/><rect x="186" y="52" width="16" height="16" fill="#9aa7ae" stroke="#37474f" stroke-width="1.5"/><rect x="138" y="68" width="16" height="16" fill="#9aa7ae" stroke="#37474f" stroke-width="1.5"/><rect x="154" y="68" width="16" height="16" fill="#9aa7ae" stroke="#37474f" stroke-width="1.5"/><rect x="170" y="68" width="16" height="16" fill="#9aa7ae" stroke="#37474f" stroke-width="1.5"/><rect x="186" y="68" width="16" height="16" fill="#9aa7ae" stroke="#37474f" stroke-width="1.5"/><text x="170.0" y="122" font-size="15" font-weight="700" text-anchor="middle" fill="#263238" font-family="system-ui,Segoe UI,Arial,sans-serif">n = 2</text><rect x="272" y="20" width="16" height="16" fill="#9aa7ae" stroke="#37474f" stroke-width="1.5"/><rect x="288" y="20" width="16" height="16" fill="#9aa7ae" stroke="#37474f" stroke-width="1.5"/><rect x="304" y="20" width="16" height="16" fill="#9aa7ae" stroke="#37474f" stroke-width="1.5"/><rect x="320" y="20" width="16" height="16" fill="#9aa7ae" stroke="#37474f" stroke-width="1.5"/><rect x="336" y="20" width="16" height="16" fill="#9aa7ae" stroke="#37474f" stroke-width="1.5"/><rect x="272" y="36" width="16" height="16" fill="#9aa7ae" stroke="#37474f" stroke-width="1.5"/><rect x="288" y="36" width="16" height="16" fill="#eef7ec" stroke="#37474f" stroke-width="1.5"/><rect x="304" y="36" width="16" height="16" fill="#eef7ec" stroke="#37474f" stroke-width="1.5"/><rect x="320" y="36" width="16" height="16" fill="#eef7ec" stroke="#37474f" stroke-width="1.5"/><rect x="336" y="36" width="16" height="16" fill="#9aa7ae" stroke="#37474f" stroke-width="1.5"/><rect x="272" y="52" width="16" height="16" fill="#9aa7ae" stroke="#37474f" stroke-width="1.5"/><rect x="288" y="52" width="16" height="16" fill="#eef7ec" stroke="#37474f" stroke-width="1.5"/><rect x="304" y="52" width="16" height="16" fill="#eef7ec" stroke="#37474f" stroke-width="1.5"/><rect x="320" y="52" width="16" height="16" fill="#eef7ec" stroke="#37474f" stroke-width="1.5"/><rect x="336" y="52" width="16" height="16" fill="#9aa7ae" stroke="#37474f" stroke-width="1.5"/><rect x="272" y="68" width="16" height="16" fill="#9aa7ae" stroke="#37474f" stroke-width="1.5"/><rect x="288" y="68" width="16" height="16" fill="#eef7ec" stroke="#37474f" stroke-width="1.5"/><rect x="304" y="68" width="16" height="16" fill="#eef7ec" stroke="#37474f" stroke-width="1.5"/><rect x="320" y="68" width="16" height="16" fill="#eef7ec" stroke="#37474f" stroke-width="1.5"/><rect x="336" y="68" width="16" height="16" fill="#9aa7ae" stroke="#37474f" stroke-width="1.5"/><rect x="272" y="84" width="16" height="16" fill="#9aa7ae" stroke="#37474f" stroke-width="1.5"/><rect x="288" y="84" width="16" height="16" fill="#9aa7ae" stroke="#37474f" stroke-width="1.5"/><rect x="304" y="84" width="16" height="16" fill="#9aa7ae" stroke="#37474f" stroke-width="1.5"/><rect x="320" y="84" width="16" height="16" fill="#9aa7ae" stroke="#37474f" stroke-width="1.5"/><rect x="336" y="84" width="16" height="16" fill="#9aa7ae" stroke="#37474f" stroke-width="1.5"/><text x="312.0" y="122" font-size="15" font-weight="700" text-anchor="middle" fill="#263238" font-family="system-ui,Segoe UI,Arial,sans-serif">n = 3</text></svg>
+  <div class="einzug">a) Zeichne das Beet für n = 4. Lege eine Tabelle für n = 1 bis 4 an: Wie viele graue Platten braucht man?<br>
+  b) Vier Kinder haben einen Term für die Anzahl der grauen Platten aufgestellt:<br>
+  &nbsp;&nbsp;&nbsp;Ali: 4 · (n + 1) &nbsp;&nbsp; Ben: 4n &nbsp;&nbsp; Cleo: (n + 2) · (n + 2) − n · n &nbsp;&nbsp; Dila: 2 · (n + 2) + 2n<br>
+  &nbsp;&nbsp;&nbsp;Überprüfe durch Vereinfachen, welche Terme richtig sind.<br>
+  c) Erkläre an der Zeichnung, wie Dila auf ihren Term gekommen ist.<br>
+  d) Für ein Beet wurden 64 graue Platten verlegt. Bestimme mit einer Gleichung, wie viele Felder eine Seite hat.<br>
+  e) Kann ein Beet genau 50 graue Platten haben? Begründe.</div></div>
+
+<p class="fuss">Übungsseite zum Lernlabor „Projekt Schulgarten“ · Mathematik E-Kurs 8 · Die Aufgaben bereiten auf die Klassenarbeit vor – es sind <b>nicht</b> die Aufgaben der Klassenarbeit.</p>
+</section>
+
+<section class="loes seitenwechsel">
+<div class="kopf">
+  <div><p class="kicker">Mathe 8 E · Übungsseite · Lösungen zur Selbstkontrolle</p><h1>Lösungen: Fit für Terme und Gleichungen</h1></div>
+</div>
+
+<h2>1 · Ohne Taschenrechner</h2>
+<div class="a"><b>1.1</b> a) −30 (6 · (−5)) · b) 5 · c) 12 + 3 − 5 = 10 · d) −8 + 10 = 2 · e) 6 + 6 = 12 (Punkt vor Strich!) · f) −1 + 1 = 0</div>
+<div class="a"><b>1.2</b> u = 24 cm, A = 35 cm² · b = (40 − 24) : 2 = 8 cm, A = 96 cm² · a = 54 : 6 = 9 cm, u = 30 cm · Quadrat: a = 28 : 4 = 7 cm, A = 49 cm² · ★★★ a + b = 10 und a · b = 24 → a = 6 cm, b = 4 cm (Probieren: 6 · 4 = 24 ✓)</div>
+<div class="a"><b>1.3</b> 68 % = 0,68 · 0,7 · <span class="bruch"><span>7</span><span>10</span></span> = 0,7 · 0,72 · <span class="bruch"><span>3</span><span>4</span></span> = 0,75 &nbsp;→&nbsp; 68 % &lt; 0,7 = <span class="bruch"><span>7</span><span>10</span></span> &lt; 0,72 &lt; <span class="bruch"><span>3</span><span>4</span></span></div>
+<div class="a"><b>1.4</b> a) 1 Kanne: 45 l : 5 = 9 l · 8 Kannen: 72 l &nbsp;·&nbsp; b) 1 Beet: 14 : 4 = 3,5 Säcke · 10 Beete: 35 Säcke</div>
+<div class="a"><b>1.5</b> a) 4x + 1 = x + 10 · b) | − x (auf beiden Seiten einen Würfel weg) → 3x + 1 = 10 | − 1 (je eine Kugel weg) → 3x = 9 | : 3 → x = 3. Ein Würfel wiegt 3 Kugeln. Probe: 13 = 13 ✓</div>
+
+<h2>2 · Terme</h2>
+<div class="a"><b>2.1</b> a) 8a + 5b · b) 15y² · c) 12 − 8 + m = 4 + m · d) 4x − 2x − 3 = 2x − 3 · e) −15 + 10x · f) 8x²</div>
+<div class="a"><b>2.2</b> Richtig: 4x − 4 · x + x + x + x − 4 · −4 + 4x · 4 · x − 1 · 4. &nbsp;Falsch: 4x − 1 (die 1 wurde nicht mit 4 multipliziert) und 3x.</div>
+<div class="a"><b>2.3</b> Gleichwertig heißt: für <b>jede</b> Zahl gleicher Wert. Gegenbeispiel x = 1: x² = 1, aber 3x = 3. Ein Gegenbeispiel reicht.</div>
+
+<h2>3 · Flächen mit Termen</h2>
+<div class="a"><b>3.1</b> a) u = 2 · x + 2 · (x + 5) = 4x + 10 · b) A = x · (x + 5) = x² + 5x · c) (x + 3)(x + 3) = x² + 3x + 3x + 9 = x² + 6x + 9<br>
+d) Differenz: (x² + 6x + 9) − (x² + 5x) = <b>x + 9</b>. Der Unterschied hängt von x ab → Jonas hat <b>nicht</b> recht. Beispiel x = 2: Sandkasten 25 m², Spielfläche 14 m², Unterschied 11 m².<br>
+e) Spielfläche x · (x + 6) = x² + 6x. Dann: (x² + 6x + 9) − (x² + 6x) = 9 – ohne x, also für jedes x genau 9 m².</div>
+<div class="a"><b>3.2</b> a) x² + 7x + 10 · b) a² + 7a − 3a − 21 = a² + 4a − 21 · c) 2y² + 8y + y + 4 = 2y² + 9y + 4 · d) x² + 4x + 4x + 16 = x² + 8x + 16</div>
+
+<h2>4 · Gleichungen</h2>
+<div class="a"><b>4.1</b> a) | − 3x → 4x − 6 = 10 | + 6 → 4x = 16 | : 4 → <b>x = 4</b> · Probe: 22 = 22 ✓<br>
+b) 2x + 8 = 5x − 7 | − 2x → 8 = 3x − 7 | + 7 → 15 = 3x | : 3 → <b>x = 5</b><br>
+c) | + 2x → 9 = 3x − 9 | + 9 → 18 = 3x | : 3 → <b>x = 6</b><br>
+d) x² + 3x − 4 = x² + 2x + 3 | − x² → 3x − 4 = 2x + 3 | − 2x → x − 4 = 3 | + 4 → <b>x = 7</b> · Probe: 11 · 6 = 66 und 49 + 14 + 3 = 66 ✓<br>
+e) x² + 8x + 15 = x² + 5x + 4 + 23 | − x² → 8x + 15 = 5x + 27 | − 5x → 3x + 15 = 27 | − 15 → 3x = 12 → <b>x = 4</b> · Probe: 7 · 9 = 63 und 5 · 8 + 23 = 63 ✓</div>
+<div class="a"><b>4.2</b> Ben: Um −3 wegzubekommen, muss man <b>+ 3</b> rechnen. Richtig: 3x − 3 = 9 | + 3 → 3x = 12 → <b>x = 4</b> (Probe: 13 = 13 ✓).<br>
+Ida: Beim Ausmultiplizieren ist 2 · 3 = 6, nicht 5. Richtig: x² + 5x + 6 = x² + 3x + 12 → 2x = 6 → <b>x = 3</b> (Probe: 5 · 6 = 30 und 9 + 9 + 12 = 30 ✓).</div>
+
+<h2>5 · Formeln umstellen</h2>
+<div class="a"><b>5.1</b> a) a = A : b · b) L − 3a = 2b → b = (L − 3a) : 2 (oder b = L : 2 − 1,5a) · c) 2A = g · h → g = 2A : h · d) h = V : (a · a) · e) K − 25 = 4x → x = (K − 25) : 4 · f) u : 2 = a + b → b = u : 2 − a<br>
+Probe-Beispiel b): a = 5, b = 3 → u = 16 → (16 − 10) : 2 = 3 ✓</div>
+
+<h2>6 · Trampolinhalle</h2>
+<div class="a"><b>6.1</b> a) Einzelticket: 6 · 9 € = 54 € · Jahreskarte: 50 € + 6 · 4 € = 74 €<br>
+b) Einzelticket: 9x · Jahreskarte: 50 + 4x<br>
+c) 1. x = Anzahl der Besuche · 2. 9x und 50 + 4x · 3. 9x = 50 + 4x · 4. | − 4x → 5x = 50 | : 5 → x = 10 · 5. Probe: 90 € = 90 €. Bei 11 Besuchen: 99 € gegen 94 € · 6. Bei 10 Besuchen kosten beide gleich viel. <b>Ab 11 Besuchen ist die Jahreskarte günstiger.</b><br>
+d) 2 · 12 = 24 Besuche: Einzeltickets 216 €, Jahreskarte 50 € + 96 € = 146 € → Jahreskarte, Lea spart 70 €.<br>
+e) 9x = 70 + 4x → 5x = 70 → x = 14. Bei 14 Besuchen gleich teuer (126 €), ab 15 Besuchen ist die Jahreskarte günstiger.</div>
+
+<h2>7 · Beete mit Rand</h2>
+<div class="a"><b>7.1</b> a) n = 1: 8 · n = 2: 12 · n = 3: 16 · n = 4: 20 (pro Schritt + 4)<br>
+b) Ali: 4n + 4 ✓ · Ben: 4n ✗ (die 4 Eckplatten fehlen; n = 1: 4 statt 8) · Cleo: (n + 2)(n + 2) − n · n = n² + 4n + 4 − n² = 4n + 4 ✓ · Dila: 2n + 4 + 2n = 4n + 4 ✓<br>
+c) Dila zählt die obere und die untere Reihe ganz: je n + 2 Platten → 2 · (n + 2). Links und rechts bleiben je n Platten übrig → 2n.<br>
+d) 4n + 4 = 64 | − 4 → 4n = 60 | : 4 → n = 15. Eine Seite hat 15 Felder.<br>
+e) 4n + 4 = 50 | − 4 → 4n = 46 | : 4 → n = 11,5 – das ist keine ganze Zahl. Andere Begründung: 4 · (n + 1) ist immer ein Vielfaches von 4, 50 ist es nicht. Also: nein.</div>
+<p class="fuss">Lösungen zur Übungsseite „Fit für Terme und Gleichungen“ · Mathe 8 E · Stand 07.12.2026</p>
+</section>
+<div class="drucken nurbild"><button type="button" onclick="document.body.className='nur-aufgaben';window.print()">🖨️ Nur Aufgaben drucken</button><button type="button" onclick="document.body.className='nur-loesungen';window.print()">🖨️ Nur Lösungen drucken</button><button type="button" onclick="document.body.className='';window.print()">🖨️ Alles drucken</button></div>
+</div>
+</body>
+</html>
